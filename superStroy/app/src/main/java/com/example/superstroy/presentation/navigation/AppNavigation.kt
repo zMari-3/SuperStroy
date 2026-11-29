@@ -1,5 +1,6 @@
 package com.example.superstroy.presentation.navigation
 
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -17,8 +18,10 @@ import com.example.superstroy.presentation.screens.SplashScreen
 import com.example.superstroy.presentation.screens.SyncScreen
 import com.example.superstroy.presentation.screens.VoiceInputScreen
 
+/** Граф навигации приложения. */
 @Composable
 fun AppNavigation(
+    windowSizeClass: WindowWidthSizeClass,
     navController: NavHostController
 ) {
     NavHost(
@@ -37,6 +40,7 @@ fun AppNavigation(
 
         composable(Screen.Main.route) {
             MainScreen(
+                windowSizeClass = windowSizeClass,
                 onDefectClick = { id -> navController.navigate(Screen.DefectDetails.createRoute(id)) },
                 onCreateDefectClick = { navController.navigate(Screen.CreatePhoto.route) },
                 onSettingsClick = { navController.navigate(Screen.Settings.route) }

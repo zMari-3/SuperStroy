@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+/** Элементы фильтров (Все / Открытые / Закрытые). */
 @Composable
 fun FilterChips(
     selectedFilter: String,

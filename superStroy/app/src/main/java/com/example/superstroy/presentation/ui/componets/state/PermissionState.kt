@@ -19,6 +19,12 @@ import androidx.compose.ui.text.style.TextAlign
 import com.example.superstroy.presentation.ui.componets.button.PrimaryButton
 import com.example.superstroy.presentation.ui.theme.Dimens
 
+/**
+ * Модальное окно "Нужно разрешение".
+ *
+ * @param permitMessage Текст разрешения.
+ * @param onAllow Колбэк при нажатии на кнопку "Разрешить доступ".
+ */
 @Composable
 fun PermissionState(
     permitMessage: String,

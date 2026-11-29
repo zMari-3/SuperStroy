@@ -8,6 +8,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/** ViewModel экрана закрытия дефекта. */
 @HiltViewModel
 class CloseDefectViewModel @Inject constructor(
     private val closeDefectUseCase: CloseDefectUseCase,
@@ -15,6 +16,7 @@ class CloseDefectViewModel @Inject constructor(
 ) : ViewModel() {
     private val defectId: String = savedStateHandle["defectId"] ?: ""
 
+    /** Закрывает дефект (статус CLOSED) и вызывает onSuccess при успехе. */
     fun closeDefect(onSuccess: () -> Unit) {
         viewModelScope.launch {
             val isSuccess = closeDefectUseCase(defectId)

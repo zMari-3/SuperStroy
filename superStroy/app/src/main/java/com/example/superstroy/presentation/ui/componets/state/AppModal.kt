@@ -18,6 +18,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 
+/**
+ * Модальное окно состояний.
+ *
+ * @param content контент окна.
+ */
 @Composable
 fun AppModal(
     content: @Composable () -> Unit

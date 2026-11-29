@@ -23,6 +23,9 @@ import com.example.superstroy.presentation.ui.componets.navigation.AppTopBar
 import com.example.superstroy.presentation.ui.theme.Dimens
 import com.example.superstroy.presentation.viewmodel.EditDefectViewModel
 
+/** Экран деталей.
+ * @param onEditClick — переход на редактирование
+ * @param onCloseClick — переход на закрытие. */
 @Composable
 fun EditDefectScreen(
     onBackClick: () -> Unit,

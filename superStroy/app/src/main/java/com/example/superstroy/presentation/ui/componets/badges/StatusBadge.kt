@@ -14,6 +14,7 @@ import com.example.superstroy.presentation.ui.theme.StatusClosedText
 import com.example.superstroy.presentation.ui.theme.StatusOpenBg
 import com.example.superstroy.presentation.ui.theme.StatusOpenText
 
+/** Бейдж статуса (Открыт/Закрыт). */
 @Composable
 fun StatusBadge(status: DefectStatus, modifier: Modifier = Modifier) {
     val (bgColor, textColor, text) = when (status) {

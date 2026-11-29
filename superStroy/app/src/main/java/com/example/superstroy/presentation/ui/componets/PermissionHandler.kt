@@ -23,6 +23,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 
+/**
+ * Запрашивает runtime-разрешение с объяснением (Rationale).
+ * Если пользователь выбрал "Больше не спрашивать", показывает диалог с переходом в настройки.
+ *
+ * @param permission Разрешение (Manifest.permission.CAMERA / RECORD_AUDIO / ACCESS_FINE_LOCATION).
+ * @param rationaleTitle Заголовок диалога объяснения.
+ * @param rationaleMessage Текст диалога.
+ * @param onPermissionGranted Колбэк, вызываемый после получения разрешения.
+ */
 @Composable
 fun RequestPermissionWithRationale(
     permission: String,

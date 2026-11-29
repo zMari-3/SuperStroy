@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
+
 private val LightColorScheme = lightColorScheme(
     primary = PrimaryBlue,
     onPrimary = OnPrimaryLight,
@@ -43,6 +44,14 @@ private val DarkColorScheme = darkColorScheme(
     error = ErrorDark
 )
 
+/**
+ * Корневая тема приложения.
+ *
+ * @param darkTheme Применять ли темную тему (по умолчанию системная).
+ * @param dynamicColor Использовать ли Material You (динамические цвета обоев).
+ * По умолчанию false, чтобы сохранить брендовые цвета.
+ * @param content Контент приложения.
+ */
 @Composable
 fun SuperStroyTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

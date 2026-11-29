@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.superstroy.presentation.ui.theme.Dimens
 
+/** Кнопка второстепенного действия (с обводкой). */
 @Composable
 fun SecondaryButton(
     text: String,

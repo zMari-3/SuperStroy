@@ -43,6 +43,9 @@ import com.example.superstroy.presentation.ui.componets.navigation.AppTopBar
 import com.example.superstroy.presentation.ui.theme.Dimens
 import com.example.superstroy.presentation.viewmodel.SettingsViewModel
 
+/** Экран настроек.
+ * @param onSyncClick — переход на экран синхронизации.
+ * */
 @Composable
 fun SettingsScreen(
     onBackClick: () -> Unit,
@@ -201,6 +204,7 @@ fun SettingsScreen(
     }
 }
 
+/** Обертка-карточка для блока настроек (белый фон, скругления, без теней). */
 @Composable
 fun SettingCard(content: @Composable () -> Unit) {
     Column(
@@ -212,6 +216,8 @@ fun SettingCard(content: @Composable () -> Unit) {
         content()
     }
 }
+
+/** Строка с переключателем (Switch) для настройки типа "Вкл/Выкл". */
 
 @Composable
 fun SettingSwitchRow(
@@ -245,6 +251,7 @@ fun SettingSwitchRow(
     }
 }
 
+/** Строка с текстом и значением (для выбора темы, языка и т.д.). */
 @Composable
 fun SettingTextRow(
     title: String,

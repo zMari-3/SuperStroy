@@ -27,6 +27,7 @@ import com.example.superstroy.presentation.ui.componets.navigation.AppTopBar
 import com.example.superstroy.presentation.ui.theme.Dimens
 import com.example.superstroy.presentation.viewmodel.DefectDetailsViewModel
 
+/** Экран деталей дефекта. */
 @Composable
 fun DefectDetailsScreen(
     onBackClick: () -> Unit,

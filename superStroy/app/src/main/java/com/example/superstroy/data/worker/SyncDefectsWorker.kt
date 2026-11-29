@@ -12,6 +12,10 @@ import com.example.superstroy.data.remote.DefectRemoteDataSource
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
+/**
+ * WorkManager-воркер для фоновой синхронизации.
+ * Запускается при появлении интернета, отправляет все несинхронизированные дефекты.
+ */
 @HiltWorker
 class SyncDefectsWorker @AssistedInject constructor(
     @Assisted context: Context,
@@ -20,6 +24,9 @@ class SyncDefectsWorker @AssistedInject constructor(
     private val remoteDataSource: DefectRemoteDataSource
 ) : CoroutineWorker(context, params) {
 
+    /**
+     * @return Result.success() если всё отправлено, Result.retry() при ошибке сети.
+     */
     @Suppress("ReturnCount")
     override suspend fun doWork(): Result {
         val unsynced = dao.getUnsyncedDefects()

@@ -12,6 +12,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/** ViewModel экрана деталей дефекта. */
 @HiltViewModel
 class DefectDetailsViewModel @Inject constructor(
     private val getDefectByIdUseCase: GetDefectByIdUseCase,

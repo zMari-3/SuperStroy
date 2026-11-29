@@ -11,6 +11,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import kotlin.test.assertTrue
 
+/** Тесты для DeleteDefectUseCase (удаление существующего/несуществующего). */
 class DeleteDefectUseCaseTest {
     private lateinit var fakeRepository: FakeDefectRepository
     private lateinit var useCase: DeleteDefectUseCase

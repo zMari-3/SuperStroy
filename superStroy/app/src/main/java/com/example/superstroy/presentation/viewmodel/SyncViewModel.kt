@@ -19,6 +19,10 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/**
+ * ViewModel для экрана синхронизации.
+ * Отображает список дефектов и запускает фоновую отправку через WorkManager.
+ */
 @HiltViewModel
 class SyncViewModel @Inject constructor(
     private val getDefectsUseCase: GetDefectsUseCase,
@@ -32,12 +36,19 @@ class SyncViewModel @Inject constructor(
     val defects: StateFlow<List<Defect>> = getDefectsUseCase()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    /** Состояния процесса синхронизации (для наблюдения из UI). */
     sealed class SyncState {
+        /** Ожидание: ничего не происходит. */
         object Idle : SyncState()
+
+        /** Идет синхронизация. */
         object Syncing : SyncState()
+
+        /** Ошибка синхронизации с текстом. */
         data class Error(val message: String) : SyncState()
     }
 
+    /** Запускает WorkManager для отправки несинхронизированных дефектов. */
     fun startSync() {
         _syncState.value = SyncState.Syncing
 

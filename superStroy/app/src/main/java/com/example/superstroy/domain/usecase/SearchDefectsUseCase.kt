@@ -6,9 +6,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import javax.inject.Inject
 
+/** UseCase: поиск дефектов по названию/описанию. */
 class SearchDefectsUseCase @Inject constructor(
     private val repository: DefectRepository
 ) {
+    /** Выполняет поиск дефектов по строке.
+     *  При пустой строке возвращает пустой список. */
     operator fun invoke(query: String): Flow<List<Defect>>
     {
         //Обрезаем всё лишнее в строке

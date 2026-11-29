@@ -12,6 +12,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
+/** Верхняя панель с заголовком и кнопкой "Назад". */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppTopBar(

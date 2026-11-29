@@ -10,14 +10,25 @@ import java.time.LocalDateTime
 import java.util.UUID
 import javax.inject.Inject
 
-//Обьеденяем все данные и создаем дефект
+/**
+ * UseCase для создания нового дефекта.
+ * Объединяет данные: сохраняет фото локально, получает GPS и формирует модель Defect.
+ */
 class CreateDefectUseCase @Inject constructor(
     private val repository: DefectRepository,
     private val locationProvider: LocationProvider,
     private val photoStorage: PhotoStorage
 )
 {
-
+    /**
+     * Создает и сохраняет новый дефект.
+     *
+     * @param title Название дефекта.
+     * @param responsible ФИО ответственного.
+     * @param term Срок устранения.
+     * @param tempPhotoUri Временный URI фото (или null).
+     * @return Созданный [Defect] или null при ошибке.
+     */
     suspend operator fun invoke(
         title: String,
         responsible: String,

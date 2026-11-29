@@ -12,6 +12,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import kotlin.test.assertEquals
 
+/** Тесты для UpdateDefectUseCase (обновление существующего/несуществующего). */
 class UpdateDefectUseCaseTest {
     private lateinit var fakeRepository: FakeDefectRepository
     private lateinit var useCase: UpdateDefectUseCase

@@ -5,6 +5,7 @@ import org.junit.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
+/** Тесты для ParseVoiceCommandUseCase (валидный/неполный/пустой ввод). */
 class ParseVoiceCommandUseCaseTest {
     private lateinit var useCase: ParseVoiceCommandUseCase
 

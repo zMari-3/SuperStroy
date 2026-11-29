@@ -10,6 +10,7 @@ import org.junit.Test
 import java.time.LocalDate
 import java.time.LocalDateTime
 
+/** Тесты для CloseDefectUseCase (смена статуса, обработка ошибок). */
 class CloseDefectUseCaseTest {
     private lateinit var fakeRepository: FakeDefectRepository
     private lateinit var useCase: CloseDefectUseCase

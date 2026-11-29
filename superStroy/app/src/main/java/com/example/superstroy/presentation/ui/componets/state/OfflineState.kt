@@ -22,6 +22,12 @@ import androidx.compose.ui.unit.dp
 import com.example.superstroy.presentation.ui.componets.button.PrimaryButton
 import com.example.superstroy.presentation.ui.theme.Dimens
 
+/**
+ * Модальное окно "Нет интернета".
+ *
+ * @param modeMessage Дополнительное сообщение для пользователя.
+ * @param onOff Колбэк при нажатии на кнопку "Работать офлайн".
+ */
 @Composable
 fun OfflineState(
     onOff: () -> Unit,

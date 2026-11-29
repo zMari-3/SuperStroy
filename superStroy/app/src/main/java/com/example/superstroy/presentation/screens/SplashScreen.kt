@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.example.superstroy.R
 import com.example.superstroy.presentation.ui.theme.Dimens
 
+/** Приветственный экран с логотипом и кнопкой "Начать". */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SplashScreen(

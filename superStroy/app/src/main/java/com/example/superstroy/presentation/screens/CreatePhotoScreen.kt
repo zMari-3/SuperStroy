@@ -47,6 +47,10 @@ import com.example.superstroy.presentation.ui.componets.navigation.AppTopBar
 import com.example.superstroy.presentation.ui.theme.Dimens
 import java.io.File
 
+/**
+ * Экран создания фото.
+ * @param onContinueClick — передает список URI фото и переходит дальше.
+ */
 @Composable
 fun CreatePhotoScreen(
     onBackClick: () -> Unit,
@@ -188,7 +192,7 @@ fun CreatePhotoScreen(
     }
 }
 
-//  функция для создания временного файла
+/** Создает временный файл в кэше приложения и возвращает безопасный URI через FileProvider. */
 fun createTempImageUri(context: Context): Uri {
     val tempFile = File.createTempFile(
         "defect_photo_",

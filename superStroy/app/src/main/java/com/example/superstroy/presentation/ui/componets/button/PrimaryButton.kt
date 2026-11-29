@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.superstroy.presentation.ui.theme.Dimens
 
-
+/** Кнопка основного действия (синяя). */
 @Composable
 fun PrimaryButton(
     text: String,

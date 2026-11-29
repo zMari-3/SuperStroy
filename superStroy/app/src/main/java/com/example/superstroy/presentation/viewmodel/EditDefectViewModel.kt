@@ -16,6 +16,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 
+/** ViewModel экрана редактирования дефекта. */
 @HiltViewModel
 class EditDefectViewModel @Inject constructor(
     private val getDefectByIdUseCase: GetDefectByIdUseCase,
@@ -61,11 +62,19 @@ class EditDefectViewModel @Inject constructor(
         }
     }
 
+    /** Изменяет название дефекта. */
     fun onTitleChange(newTitle: String) { title = newTitle; errorMessage = null }
+
+    /** Изменяет описание дефекта. */
     fun onDescriptionChange(newDesc: String) { description = newDesc }
+
+    /** Изменяет ответственного. */
     fun onResponsibleChange(newResp: String) { responsible = newResp; errorMessage = null }
+
+    /** Изменяет срок. */
     fun onTermChange(newTerm: String) { term = newTerm; errorMessage = null }
 
+    /** Валидирует и сохраняет изменения через UpdateDefectUseCase. */
     fun saveChanges(onSuccess: () -> Unit) {
         val validationResult = validateDefectUseCase(title, responsible, term)
         if (validationResult.isFailure) {

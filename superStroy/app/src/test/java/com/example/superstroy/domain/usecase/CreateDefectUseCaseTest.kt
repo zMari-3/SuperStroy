@@ -14,7 +14,7 @@ import java.time.LocalDate
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 
-
+/** Тесты для CreateDefectUseCase (успех, ошибка GPS, null-фото). */
 class CreateDefectUseCaseTest {
     private lateinit var repository: FakeDefectRepository
     private  lateinit var locationProvider: LocationProvider

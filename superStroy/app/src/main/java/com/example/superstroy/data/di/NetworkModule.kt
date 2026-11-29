@@ -15,13 +15,17 @@ import retrofit2.Retrofit
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
-
+/**
+ * Hilt-модуль для настройки Retrofit и OkHttp.
+ * Добавляет перехватчик для API-ключа Supabase, логирование и таймауты.
+ */
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
     private const val BASE_URL = "https://aqmvyfkpbvyrukuxniup.supabase.co/"
     const val API_KEY = "sb_publishable_Jc5pMDHzZI7iTY-3VW3L8w_vO6cF_6W"
 
+    /** Настраивает OkHttp с авторизацией и логгером. */
     @Provides
     @Singleton
     fun provideOkHttpClient(): OkHttpClient {
@@ -43,6 +47,7 @@ object NetworkModule {
             .build()
     }
 
+    /** Создает Retrofit с JSON-конвертером и клиентом OkHttp. */
     @Provides
     @Singleton
     fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {
@@ -54,6 +59,7 @@ object NetworkModule {
             .build()
     }
 
+    /** Создает реализацию DefectApi из Retrofit. */
     @Provides
     @Singleton
     fun provideDefectApi(retrofit: Retrofit): DefectApi {

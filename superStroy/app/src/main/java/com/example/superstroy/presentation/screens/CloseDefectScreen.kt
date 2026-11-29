@@ -27,6 +27,9 @@ import com.example.superstroy.presentation.ui.theme.Dimens
 import com.example.superstroy.presentation.ui.theme.SuccessLight
 import com.example.superstroy.presentation.viewmodel.CloseDefectViewModel
 
+/** Экран подтверждения закрытия дефекта.
+ * @param onCloseSuccess — вызывается после закрытия.
+ */
 @Composable
 fun CloseDefectScreen(
     onBackClick: () -> Unit,

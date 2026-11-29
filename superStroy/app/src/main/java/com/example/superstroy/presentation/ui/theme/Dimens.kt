@@ -2,6 +2,7 @@ package com.example.superstroy.presentation.ui.theme
 
 import androidx.compose.ui.unit.dp
 
+/** Стандартные отступы и радиусы скругления (Material 3, базовая единица 4dp). */
 object Dimens {
     val SpaceXS = 4.dp
     val SpaceS = 8.dp

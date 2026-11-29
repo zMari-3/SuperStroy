@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/** ViewModel экрана настроек (DataStore). */
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val preferences: SettingsPreferences
@@ -41,19 +42,27 @@ class SettingsViewModel @Inject constructor(
         initialValue = "Светлая"
     )
 
-    // Методы для обновления настроек
+    /** Включает/выключает напоминания о сроках. */
     fun toggleReminders(enabled: Boolean) {
         viewModelScope.launch { preferences.setRemindersEnabled(enabled) }
     }
+
+    /** Включает/выключает уведомления об изменении статуса. */
     fun toggleStatusChanges(enabled: Boolean) {
         viewModelScope.launch { preferences.setStatusChangesEnabled(enabled) }
     }
+
+    /** Включает/выключает фоновую синхронизацию. */
     fun toggleSync(enabled: Boolean) {
         viewModelScope.launch { preferences.setSyncEnabled(enabled) }
     }
+
+    /** Включает/выключает офлайн-режим. */
     fun toggleOfflineMode(enabled: Boolean) {
         viewModelScope.launch { preferences.setOfflineModeEnabled(enabled) }
     }
+
+    /** Сменяет тему ("Светлая" / "Темная" / "Системная"). */
     fun changeTheme(newTheme: String) {
         viewModelScope.launch { preferences.setTheme(newTheme) }
     }

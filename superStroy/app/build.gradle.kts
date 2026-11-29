@@ -116,4 +116,6 @@ dependencies {
     ksp("androidx.hilt:hilt-compiler:1.2.0")
 
     implementation("com.google.errorprone:error_prone_annotations:2.23.0")
+
+    implementation("androidx.compose.material3:material3-window-size-class:1.2.1")
 }

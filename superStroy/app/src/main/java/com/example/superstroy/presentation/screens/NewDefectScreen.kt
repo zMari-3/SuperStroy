@@ -20,6 +20,8 @@ import com.example.superstroy.presentation.ui.componets.navigation.AppTopBar
 import com.example.superstroy.presentation.ui.theme.Dimens
 import com.example.superstroy.presentation.viewmodel.NewDefectViewModel
 
+/** Экран создания нового дефекта.
+ * @param onSaveClick — вызывается после успешного сохранения. */
 @Composable
 fun NewDefectScreen(
     onBackClick: () -> Unit,

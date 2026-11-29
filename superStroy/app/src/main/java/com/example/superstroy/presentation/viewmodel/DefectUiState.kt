@@ -2,6 +2,7 @@ package com.example.superstroy.presentation.viewmodel
 
 import com.example.superstroy.domain.model.Defect
 
+/** Состояние UI главного экрана. */
 data class DefectUiState(
     val defects: List<Defect> = emptyList(),
     val isLoading: Boolean = true,

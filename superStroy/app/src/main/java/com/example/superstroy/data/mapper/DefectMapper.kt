@@ -8,6 +8,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
+/** Преобразует DTO с сервера в доменную модель. */
 fun DefectDto.toDomain() = Defect(
         id = id,
         title = title,
@@ -31,7 +32,7 @@ fun DefectDto.toDomain() = Defect(
         } catch (e: Exception) { DefectStatus.OPEN },
         isSynced = true
 )
-
+/** Преобразует Entity из Room в доменную модель. */
 fun DefectEntity.toDomain() = Defect (
         id = id ?: "",
         title = title ?: "",
@@ -46,7 +47,7 @@ fun DefectEntity.toDomain() = Defect (
         isSynced = isSynced
 )
 
-
+/** Преобразует доменную модель в Entity для Room. isSynced — флаг синхронизации. */
 fun Defect.toEntity(isSynced: Boolean = false) = DefectEntity (
         id = id,
         title = title,
@@ -60,7 +61,7 @@ fun Defect.toEntity(isSynced: Boolean = false) = DefectEntity (
         status = status,
         isSynced = isSynced
 )
-
+/** Преобразует доменную модель в DTO для отправки на сервер. */
 fun Defect.toDto() = DefectDto(
         id = id,
         title = title,

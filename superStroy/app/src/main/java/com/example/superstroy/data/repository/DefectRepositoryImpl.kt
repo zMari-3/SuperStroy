@@ -16,6 +16,14 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/**
+ * Реализация DefectRepository по паттерну Offline-first.
+ *
+ * Логика:
+ * Чтение всегда идет из Room (UI работает даже без интернета).
+ * При записи данные сохраняются локально и асинхронно отправляются на сервер.
+ * Если сеть недоступна — SyncScheduler запускает WorkManager для повторной отправки.
+ */
 class DefectRepositoryImpl @Inject constructor(
     private val dao: DefectDao,
     private val remote: DefectRemoteDataSource,
@@ -23,6 +31,7 @@ class DefectRepositoryImpl @Inject constructor(
     private val externalScope: CoroutineScope
 ): DefectRepository {
 
+    /** Возвращает Flow дефектов из Room и параллельно синхронизирует с сервером. */
     override fun getDefects(): Flow<List<Defect>> {
         syncFromNetwork()
 
@@ -31,16 +40,19 @@ class DefectRepositoryImpl @Inject constructor(
         }
     }
 
+    /** Возвращает Flow дефектов с фильтром по статусу. */
     override fun getDefectByStatus(status: DefectStatus): Flow<List<Defect>> {
         return dao.getDefectsByStatus(status.name).map { entities ->
             entities.map { it.toDomain() }
         }
     }
 
+    /** Возвращает один дефект из локального кэша. */
     override suspend fun getDefectById(id: String): Defect? {
         return dao.getDefectById(id)?.toDomain()
     }
 
+    /** Сохраняет дефект локально и асинхронно отправляет на сервер. */
     override suspend fun insert(defect: Defect) {
         //Сохраняем локально
         val entity = defect.toEntity(isSynced = false)
@@ -58,6 +70,7 @@ class DefectRepositoryImpl @Inject constructor(
         }
     }
 
+    /** Обновляет дефект локально и на сервере. */
     override suspend fun update(defect: Defect) {
         val entity = defect.toEntity(isSynced = false)
         dao.updateDefect(entity)
@@ -71,6 +84,7 @@ class DefectRepositoryImpl @Inject constructor(
         }
     }
 
+    /** Удаляет дефект локально и на сервере. */
     override suspend fun delete(defect: Defect) {
         dao.deleteDefectById(defect.id)
         externalScope.launch(Dispatchers.IO) {
@@ -84,6 +98,7 @@ class DefectRepositoryImpl @Inject constructor(
 
     }
 
+    /** Сохраняет фото локально (заглушка, будет заменено на реальное сохранение). */
     override suspend fun addCoverImage(
         defectId: String,
         sourceUri: String
@@ -91,6 +106,7 @@ class DefectRepositoryImpl @Inject constructor(
         return "local/path/to/photo.jpg"
     }
 
+    /** Меняет статус дефекта в Room и отправляет на сервер. */
     override suspend fun changeStatus(
         defectId: String,
         status: DefectStatus
@@ -112,6 +128,7 @@ class DefectRepositoryImpl @Inject constructor(
         }
     }
 
+    /** Поиск дефектов через Room. */
     override fun searchDefects(query: String): Flow<List<Defect>> {
         return dao.searchDefects(query).map { entities ->
             entities.map { it.toDomain() }
@@ -137,6 +154,7 @@ class DefectRepositoryImpl @Inject constructor(
         }
     }
 
+    /** Синхронизирует все несинхронизированные дефекты с сервером. */
     override suspend fun syncPendingDefects() {
         val unsynced = dao.getUnsyncedDefects()
         for (entity in unsynced) {

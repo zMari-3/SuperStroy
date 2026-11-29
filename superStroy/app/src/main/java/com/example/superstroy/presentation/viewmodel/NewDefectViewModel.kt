@@ -15,6 +15,10 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 
+/**
+ * ViewModel для экрана создания дефекта.
+ * Принимает распознанный из голоса текст, парсит его и заполняет поля формы.
+ */
 @HiltViewModel
 class NewDefectViewModel @Inject constructor(
     private val parseVoiceCommandUseCase: ParseVoiceCommandUseCase,
@@ -52,12 +56,19 @@ class NewDefectViewModel @Inject constructor(
             }
         }
     }
-
+    /** Изменяет название дефекта и сбрасывает ошибку. */
     fun onTitleChange(newTitle: String) { title = newTitle; errorMessage = null }
+
+    /** Изменяет описание дефекта. */
     fun onDescriptionChange(newDesc: String) { description = newDesc }
+
+    /** Изменяет ответственного и сбрасывает ошибку. */
     fun onResponsibleChange(newResp: String) { responsible = newResp; errorMessage = null }
+
+    /** Изменяет срок устранения и сбрасывает ошибку. */
     fun onTermChange(newTerm: String) { term = newTerm; errorMessage = null }
 
+    /** Валидирует поля и сохраняет дефект. При успехе вызывает onSuccess. */
     fun saveDefect(onSuccess: () -> Unit) {
         //Валидация
         val validationResult = validateDefect(title, responsible, term)
@@ -90,9 +101,6 @@ class NewDefectViewModel @Inject constructor(
                 errorMessage = "Не удалось сохранить дефект"
             }
         }
-    }
-    fun setPhotoUri(uri: String) {
-        this.tempPhotoUri = uri
     }
 }
 

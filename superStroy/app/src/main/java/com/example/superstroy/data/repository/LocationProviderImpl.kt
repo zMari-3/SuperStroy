@@ -8,10 +8,16 @@ import com.example.superstroy.domain.repository.LocationProvider
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
+/** Реализация LocationProvider через LocationManager (GPS).
+ * @param context Context.
+ *
+ * @return LocationProvider .
+ * */
 class LocationProviderImpl @Inject constructor (
     @ApplicationContext private val context: Context
 ): LocationProvider {
 
+    /** Получает текущие координаты через LocationManager или null при ошибке. */
     @SuppressLint("MissingPermission")
     override suspend fun getCurrentLocation(): GeoLocation? {
         return try {

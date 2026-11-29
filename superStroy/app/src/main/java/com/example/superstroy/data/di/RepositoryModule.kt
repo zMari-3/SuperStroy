@@ -8,9 +8,12 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
+/** Hilt-модуль для привязки интерфейсов к реализациям (@Binds). */
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class RepositoryModule {
+
+    /** Привязывает интерфейс DefectRepository к его реализации. */
     @Binds
     @Singleton
     abstract fun bindDefectRepository(impl: DefectRepositoryImpl): DefectRepository

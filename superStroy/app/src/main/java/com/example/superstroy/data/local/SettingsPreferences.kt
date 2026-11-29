@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.map
 
 private val Context.dataStore by preferencesDataStore(name = "settings_prefs")
 
+/** DataStore для хранения пользовательских настроек (темы, уведомлений). */
 class SettingsPreferences(private val context: Context) {
 
     companion object {
@@ -27,19 +28,23 @@ class SettingsPreferences(private val context: Context) {
     val offlineModeEnabled: Flow<Boolean> = context.dataStore.data.map { it[OFFLINE_MODE_KEY] ?: false }
     val theme: Flow<String> = context.dataStore.data.map { it[THEME_KEY] ?: "Системная" }
 
-    // Сохранение настроек (suspend)
+    /** Сохраняет настройку "Напоминания о сроках". */
     suspend fun setRemindersEnabled(enabled: Boolean) {
         context.dataStore.edit { it[REMINDERS_KEY] = enabled }
     }
+    /** Сохраняет настройку "Изменение статуса". */
     suspend fun setStatusChangesEnabled(enabled: Boolean) {
         context.dataStore.edit { it[STATUS_CHANGES_KEY] = enabled }
     }
+    /** Сохраняет настройку "Синхронизация". */
     suspend fun setSyncEnabled(enabled: Boolean) {
         context.dataStore.edit { it[SYNC_ENABLED_KEY] = enabled }
     }
+    /** Сохраняет настройку "Офлайн-режим". */
     suspend fun setOfflineModeEnabled(enabled: Boolean) {
         context.dataStore.edit { it[OFFLINE_MODE_KEY] = enabled }
     }
+    /** Сохраняет выбранную тему ("Светлая", "Темная", "Системная"). */
     suspend fun setTheme(themeName: String) {
         context.dataStore.edit { it[THEME_KEY] = themeName }
     }

@@ -48,6 +48,10 @@ import com.example.superstroy.presentation.viewmodel.VoiceInputViewModel
 import kotlinx.coroutines.delay
 import androidx.compose.ui.platform.LocalLocale
 
+/**
+ * Экран голосового ввода.
+ * @param onStopClick — передает распознанный текст и переходит на форму.
+ */
 @Suppress("CyclomaticComplexMethod")
 @Composable
 fun VoiceInputScreen(

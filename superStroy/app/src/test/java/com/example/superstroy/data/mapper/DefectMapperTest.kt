@@ -9,6 +9,7 @@ import java.time.LocalDateTime
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
+/** Тесты для мапперов DTO ↔ Domain ↔ Entity. */
 class DefectMapperTest {
 
     @Test

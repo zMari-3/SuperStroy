@@ -19,6 +19,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import com.example.superstroy.presentation.ui.theme.Dimens
+/**
+ * Модальное окно "Загрузка".
+ *
+ * @param loadMessage Текст загрузки.
+ */
 
 @Composable
 fun LoadingState(

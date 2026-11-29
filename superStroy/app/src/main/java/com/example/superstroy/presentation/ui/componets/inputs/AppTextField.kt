@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.example.superstroy.presentation.ui.theme.Dimens
 
+/** Поле ввода с label. */
 @Composable
 fun AppTextField(
     value: String,

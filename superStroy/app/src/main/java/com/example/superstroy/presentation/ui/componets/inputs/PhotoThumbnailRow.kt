@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.superstroy.presentation.ui.theme.Dimens
 
+/** Строка миниатюр фото + кнопка добавления. */
 @Composable
 fun PhotoThumbnailRow(
     photos: List<String>, // Список URI или путей

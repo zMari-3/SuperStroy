@@ -10,10 +10,12 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/** Планировщик фоновой синхронизации. */
 @Singleton
 class SyncScheduler @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
+    /** Планирует фоновую синхронизацию с условием "нужен интернет". */
     fun scheduleSync() {
         // Настраиваем условие: синхронизация только при наличии интернета
         val constraints = Constraints.Builder()

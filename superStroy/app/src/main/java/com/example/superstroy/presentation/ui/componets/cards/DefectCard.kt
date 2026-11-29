@@ -36,6 +36,14 @@ import com.example.superstroy.presentation.ui.componets.badges.StatusBadge
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+/**
+ * Карточка одного дефекта для списка на главном экране.
+ *
+ * Отображает фото, название, ответственного, срок и бейдж статуса.
+ *
+ * @param defect Модель дефекта.
+ * @param onClick Колбэк при нажатии на карточку (переход на экран деталей).
+ */
 @Composable
 fun DefectCard(
     defect: Defect,

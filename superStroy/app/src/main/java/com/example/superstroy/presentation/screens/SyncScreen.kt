@@ -35,6 +35,7 @@ import com.example.superstroy.presentation.ui.componets.navigation.AppTopBar
 import com.example.superstroy.presentation.ui.theme.Dimens
 import com.example.superstroy.presentation.viewmodel.SyncViewModel
 
+/** Экран синхронизации (список + прогресс + кнопка). */
 @Composable
 fun SyncScreen(
     onBackClick: () -> Unit,
@@ -106,6 +107,7 @@ fun SyncScreen(
     }
 }
 
+/** Карточка одного дефекта на экране синхронизации (название + статус отправки). */
 @Composable
 fun SyncCard(defect: Defect) {
     val statusColor = if (defect.isSynced) Color(0xFF15803D) else Color(0xFFD97706)

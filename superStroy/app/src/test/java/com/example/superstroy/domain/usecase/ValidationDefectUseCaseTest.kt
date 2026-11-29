@@ -6,6 +6,7 @@ import org.junit.Before
 import org.junit.Test
 import kotlin.test.assertEquals
 
+/** Тесты для ValidateDefectUseCase (валидация всех полей). */
 class ValidationDefectUseCaseTest {
     private lateinit var useCase: ValidateDefectUseCase
 

@@ -19,6 +19,12 @@ import androidx.compose.ui.text.style.TextAlign
 import com.example.superstroy.presentation.ui.componets.button.PrimaryButton
 import com.example.superstroy.presentation.ui.theme.Dimens
 
+/**
+ * Модальное окно "Пока нет данных".
+ *
+ * @param emptyMessage Текст окна.
+ * @param onCreate Колбэк при нажатии на кнопку "Создать дефект".
+ */
 @Composable
 fun EmptyState(
     emptyMessage: String,

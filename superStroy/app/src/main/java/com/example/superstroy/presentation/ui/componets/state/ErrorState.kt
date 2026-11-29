@@ -19,6 +19,12 @@ import androidx.compose.ui.text.style.TextAlign
 import com.example.superstroy.presentation.ui.componets.button.PrimaryButton
 import com.example.superstroy.presentation.ui.theme.Dimens
 
+/**
+ * Модальное окно "Ошибка сервера".
+ *
+ * @param errorMessage Текст ошибки (например, код 500 или таймаут).
+ * @param onRetry Колбэк при нажатии на кнопку "Повторить".
+ */
 @Composable
 fun ErrorState(
     errorMessage: String,

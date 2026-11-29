@@ -7,6 +7,12 @@ import com.example.superstroy.domain.model.DefectStatus
 import java.time.LocalDate
 import java.time.LocalDateTime
 
+/**
+ * Сущность дефекта для базы данных Room.
+ * Хранит все поля в примитивных типах (даты конвертируются через Converters).
+ *
+ * @property isSynced Флаг: true — запись отправлена на сервер, false — ожидает отправки.
+ */
 @Entity(tableName = "defects")
 data class DefectEntity (
     @PrimaryKey val id: String,

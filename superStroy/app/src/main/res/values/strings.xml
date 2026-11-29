@@ -1,3 +1,53 @@
 <resources>
     <string name="app_name">SuperStroy</string>
+    <string name="search_defects">Поиск дефектов...</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_open">Открытые</string>
+    <string name="filter_closed">Закрытые</string>
+    <string name="btn_start">Начать</string>
+    <string name="btn_save">Сохранить</string>
+    <string name="btn_retry">Повторить</string>
+    <string name="btn_work_offline">Работать офлайн</string>
+    <string name="btn_add_photo">Сделать фото</string>
+    <string name="btn_from_gallery">Выбрать из галереи</string>
+    <string name="btn_continue">Продолжить</string>
+    <string name="btn_close_defect">Закрыть дефект</string>
+
+    <!-- Экраны состояний -->
+    <string name="error_title">Ошибка сервера</string>
+    <string name="offline_title">Нет интернета</string>
+    <string name="offline_message">Показываем локальные данные. Синхронизация возобновится при подключении к сети.</string>
+    <string name="empty_title">Пока нет данных</string>
+    <string name="empty_message">Список пуст. Создайте первую запись о дефекте, чтобы она появилась здесь.</string>
+
+    <!-- Экран создания дефекта -->
+    <string name="label_title">Название</string>
+    <string name="label_description">Описание</string>
+    <string name="label_responsible">Ответственный</string>
+    <string name="label_term">Срок устранения</string>
+    <string name="label_geolocation">Геопозиция</string>
+    <string name="label_photo">Фото</string>
+    <string name="new_defect">Новый дефект</string>
+    <string name="edit_defect">Редактирование</string>
+    <string name="sync_title">Синхронизация данных</string>
+    <string name="sync_pending">Ожидают отправки: %1$d записей</string>
+    <string name="sync_sent">Отправлено</string>
+    <string name="sync_in_queue">В очереди</string>
+
+    <!-- Голосовой ввод -->
+    <string name="voice_input">Голосовой ввод</string>
+    <string name="voice_recording">Идет запись...</string>
+    <string name="voice_processing">Распознаем речь...</string>
+    <string name="voice_speak_now">Говорите...</string>
+    <string name="voice_example">Опишите дефект голосом.\nНапример: трещина в стене, Иванов,\nсрок устранения — 20 мая</string>
+    <string name="btn_stop">Остановить</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_settings">Настройки</string>
+    <string name="cd_add_defect">Добавить дефект</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_camera">Камера</string>
+    <string name="cd_gallery">Галерея</string>
+    <string name="cd_mic">Микрофон</string>
+    <string name="cd_defect_photo">Фото дефекта</string>
 </resources>

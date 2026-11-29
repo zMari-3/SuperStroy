@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import java.util.UUID
 
+/** In-memory реализация репозитория для тестов (Liskov Substitution). */
 class FakeDefectRepository : DefectRepository {
 
     // Хранилище в памяти, обернутое в StateFlow для реактивности
@@ -93,7 +94,7 @@ class FakeDefectRepository : DefectRepository {
         if (delayMillis > 0) delay(delayMillis)
     }
 
-
+    /** Устанавливает начальный список дефектов (для подготовки теста). */
     fun setDefects(defects: List<Defect>) {
         defectsFlow.value = defects
     }

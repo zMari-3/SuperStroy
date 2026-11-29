@@ -3,6 +3,10 @@ package com.example.superstroy.data.remote.dto
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+/**
+ * DTO для обмена данными с Supabase.
+ * Используется только в слое Data и преобразуется в Defect через маппер.
+ */
 @Serializable
 data class DefectDto(
     val id: String,

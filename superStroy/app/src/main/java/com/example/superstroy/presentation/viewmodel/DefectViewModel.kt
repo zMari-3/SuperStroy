@@ -19,6 +19,10 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/**
+ * ViewModel для главного экрана (список дефектов).
+ * Управляет поиском, фильтрацией и отображением состояний (Loading, Error, Empty, Content).
+ */
 @HiltViewModel
 class DefectViewModel @Inject constructor(
     private val getDefectsUseCase: GetDefectsUseCase,
@@ -36,6 +40,7 @@ class DefectViewModel @Inject constructor(
     init {
         observeDefects()
     }
+    /** Принудительно перезапускает загрузку данных (кнопка "Повторить"). */
     fun loadDefects() {
         refreshTrigger.value++
     }
@@ -82,17 +87,17 @@ class DefectViewModel @Inject constructor(
             }
         }
     }
-
+    /** Обновляет поисковый запрос и перезапускает фильтрацию. */
     fun onSearchQueryChange(query: String) {
         _uiState.update { it.copy(searchQuery = query) }
         searchQuery.value = query
     }
-
+    /** Устанавливает активный фильтр ("Все" / "Открытые" / "Закрытые"). */
     fun onFilterSelected(filter: String) {
         _uiState.update { it.copy(selectedFilter = filter) }
         selectedFilter.value = filter
     }
-
+    /** Скрывает модальное окно офлайн-режима и показывает данные из кэша. */
     fun dismissOfflineMode() {
         // Убираем сообщение об ошибке, UI переключится на список из Room
         _uiState.update { it.copy(offlineMessage = null) }

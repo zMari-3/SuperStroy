@@ -11,6 +11,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+/**
+ * ViewModel для экрана голосового ввода.
+ * Управляет записью аудио и отправкой его на сервер для распознавания.
+ */
 @HiltViewModel
 class VoiceInputViewModel @Inject constructor(
     private val audioRecorder: AudioRecorder,
@@ -20,14 +24,24 @@ class VoiceInputViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<VoiceState>(VoiceState.Idle)
     val uiState: StateFlow<VoiceState> = _uiState.asStateFlow()
 
+    /** Состояния экрана: Idle, Recording, Processing, Success, Error. */
     sealed class VoiceState {
+        /** Ожидание: запись не начата. */
         object Idle : VoiceState()
+
+        /** Идет запись с микрофона. */
         object Recording : VoiceState()
+
+        /** Запись завершена, идет отправка на сервер и распознавание. */
         object Processing : VoiceState()
+
+        /** Успешное распознавание, текст готов к передаче на форму. */
         data class Success(val text: String) : VoiceState()
+
+        /** Ошибка записи или распознавания с текстом. */
         data class Error(val message: String) : VoiceState()
     }
-
+    /** Начинает запись звука через микрофон. */
     fun startRecording() {
         try {
             audioRecorder.startRecording()
@@ -36,7 +50,7 @@ class VoiceInputViewModel @Inject constructor(
             _uiState.value = VoiceState.Error("Ошибка начала записи: ${e.message}")
         }
     }
-
+    /** Останавливает запись и отправляет аудио на Supabase для распознавания. */
     fun stopRecordingAndProcess() {
         val file = audioRecorder.stopRecording()
         if (file == null || file.length() == 0L) {
@@ -62,6 +76,7 @@ class VoiceInputViewModel @Inject constructor(
         }
     }
 
+    /** Сбрасывает состояние в Idle (после перехода на другой экран). */
     fun resetState() {
         _uiState.value = VoiceState.Idle
     }
