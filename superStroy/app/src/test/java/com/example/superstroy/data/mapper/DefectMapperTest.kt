@@ -13,7 +13,7 @@ import kotlin.test.assertNull
 class DefectMapperTest {
 
     @Test
-    fun `toDomain maps all fields correctly`() {
+    fun `toDomain правильно отображает все поля`() {
         val dto = DefectDto(
             id = "123",
             title = "Дефект",
@@ -36,7 +36,7 @@ class DefectMapperTest {
     }
 
     @Test
-    fun `toDomain handles null fields`() {
+    fun `toDomain обрабатывает пустые поля`() {
         val dto = DefectDto(
             id = "123",
             title = "Дефект",
@@ -58,7 +58,7 @@ class DefectMapperTest {
     }
 
     @Test
-    fun `toDomain from Entity maps correctly`() {
+    fun `toDomain from Entity корректное отображение`() {
         val entity = DefectEntity(
             id = "456",
             title = "Протечка",

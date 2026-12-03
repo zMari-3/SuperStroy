@@ -22,7 +22,7 @@ import javax.inject.Inject
 @HiltViewModel
 class NewDefectViewModel @Inject constructor(
     private val parseVoiceCommandUseCase: ParseVoiceCommandUseCase,
-    private val validateDefect: ValidateDefectUseCase,
+    private val validateDefectUseCase: ValidateDefectUseCase,
     private val createDefectUseCase: CreateDefectUseCase,
     savedStateHandle: SavedStateHandle // Получаем аргументы навигации
 ) : ViewModel() {
@@ -71,7 +71,7 @@ class NewDefectViewModel @Inject constructor(
     /** Валидирует поля и сохраняет дефект. При успехе вызывает onSuccess. */
     fun saveDefect(onSuccess: () -> Unit) {
         //Валидация
-        val validationResult = validateDefect(title, responsible, term)
+        val validationResult = validateDefectUseCase(title, responsible, term)
         if (validationResult.isFailure) {
             errorMessage = validationResult.exceptionOrNull()?.message
             return

@@ -1,10 +1,12 @@
 package com.example.superstroy.domain.repository
 
+import com.example.superstroy.data.di.NetworkError
 import com.example.superstroy.domain.model.Defect
 import com.example.superstroy.domain.model.DefectStatus
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import java.util.UUID
@@ -22,12 +24,15 @@ class FakeDefectRepository : DefectRepository {
     // Вспомогательный метод для имитации работы сети/БД
     private suspend fun simulateNetwork() {
         if (delayMillis > 0) delay(delayMillis)
-        if (shouldReturnError)
-            error("Имитация ошибки сети")
+        if (shouldReturnError) throw NetworkError.NoConnection
     }
 
     override fun getDefects(): Flow<List<Defect>> {
-        return defectsFlow
+        return if (shouldReturnError) {
+            flow { throw NetworkError.NoConnection }
+        } else {
+            defectsFlow
+        }
     }
 
     override fun getDefectByStatus(status: DefectStatus): Flow<List<Defect>> {

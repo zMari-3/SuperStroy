@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     id("io.gitlab.arturbosch.detekt") version "1.23.6"
+    id("org.jetbrains.kotlinx.kover") version "0.9.4"
 }
 
 android {
@@ -27,6 +28,9 @@ android {
             optimization {
                 enable = false
             }
+        }
+        debug {
+            enableUnitTestCoverage = true // Включает сбор покрытия для unit-тестов
         }
     }
     compileOptions {
@@ -118,4 +122,12 @@ dependencies {
     implementation("com.google.errorprone:error_prone_annotations:2.23.0")
 
     implementation("androidx.compose.material3:material3-window-size-class:1.2.1")
+
+    // JUnit, MockK, Coroutines Test
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("io.mockk:mockk:1.13.10")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
+    testImplementation("app.cash.turbine:turbine:1.1.0")
+    testImplementation("androidx.arch.core:core-testing:2.2.0") // InstantTaskExecutorRule
 }
+
