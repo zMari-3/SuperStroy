@@ -1,5 +1,7 @@
 package com.example.superstroy.domain.repository
 
+import com.example.superstroy.domain.repository.PhotoStorage
+
 /** Фейковая реализация PhotoStorage для тестов. */
 class FakePhotoStorage : PhotoStorage {
     var shouldReturnError = false

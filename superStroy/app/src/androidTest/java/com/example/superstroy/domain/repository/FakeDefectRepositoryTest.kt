@@ -2,6 +2,7 @@ package com.example.superstroy.domain.repository
 
 import com.example.superstroy.domain.model.Defect
 import com.example.superstroy.domain.model.DefectStatus
+import com.example.superstroy.domain.repository.FakeDefectRepository
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -18,7 +19,7 @@ class FakeDefectRepositoryTest {
     )
 
     @Test
-    fun `getDefectByStatus корректная фильтрация`() = runTest {
+    fun `getDefectByStatusКорректнаяФильтрация`() = runTest {
         val repo = FakeDefectRepository()
         repo.setDefects(listOf(
             createDefect("1", DefectStatus.OPEN),
@@ -31,7 +32,7 @@ class FakeDefectRepositoryTest {
     }
 
     @Test
-    fun `update replaces существующий дефект`() = runTest {
+    fun `updateReplacesСуществующийДефект`() = runTest {
         val repo = FakeDefectRepository()
         val original = createDefect("1", DefectStatus.OPEN)
         repo.setDefects(listOf(original))
@@ -43,7 +44,7 @@ class FakeDefectRepositoryTest {
     }
 
     @Test
-    fun `delete removes defect`() = runTest {
+    fun `deleteRemovesDefect`() = runTest {
         val repo = FakeDefectRepository()
         val defect = createDefect("1", DefectStatus.OPEN)
         repo.setDefects(listOf(defect))
@@ -54,7 +55,7 @@ class FakeDefectRepositoryTest {
     }
 
     @Test
-    fun `changeStatus обновляет поток дефкетов`() = runTest {
+    fun `changeStatusОбновляетПотокДефкетов`() = runTest {
         val repo = FakeDefectRepository()
         val defect = Defect("1",
             "Т",
@@ -73,7 +74,7 @@ class FakeDefectRepositoryTest {
     }
 
     @Test
-    fun `addCoverImage возвращает путь`() = runTest {
+    fun `addCoverImageВозвращаетПуть`() = runTest {
         val repo = FakeDefectRepository()
         val path = repo.addCoverImage("1", "uri")
         assertEquals("fake_local_path_1.jpg", path)
