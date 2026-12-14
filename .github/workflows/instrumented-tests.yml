@@ -52,6 +52,10 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          - name: Wake emulator
+          run: |
+            adb shell input keyevent KEYCODE_WAKEUP
+            adb shell wm dismiss-keyguard
           script: ./gradlew connectedDebugAndroidTest
 
       - name: Upload test results
