@@ -38,7 +38,7 @@ class DefectDetailsViewModel @Inject constructor(
                 deleteDefectUseCase(currentDefect)
                 onSuccess()
             } catch (e: Exception) {
-
+                // удаление не удалось — оставляем дефект в списке
             }
         }
     }

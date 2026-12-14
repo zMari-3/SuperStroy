@@ -16,7 +16,6 @@ import javax.inject.Inject
  */
 class CreateDefectUseCase @Inject constructor(
     private val repository: DefectRepository,
-    private val locationProvider: LocationProvider,
     private val photoStorage: PhotoStorage
 )
 {
@@ -29,6 +28,7 @@ class CreateDefectUseCase @Inject constructor(
      * @param tempPhotoUri Временный URI фото (или null).
      * @return Созданный [Defect] или null при ошибке.
      */
+    @Suppress("LongParameterList")
     suspend operator fun invoke(
         title: String,
         responsible: String,
@@ -36,31 +36,27 @@ class CreateDefectUseCase @Inject constructor(
         tempPhotoUri: String?,
         latitude: Double?,
         longitude: Double?
-    ): Defect?
-    {
-        return try {
-            val localPhotoPath = if (!tempPhotoUri.isNullOrBlank()) {
-                photoStorage.savePhotoToLocal(tempPhotoUri)
-            } else {
-                null
-            }
-            val location = locationProvider.getCurrentLocation()
-            val defect = Defect(
-                id = UUID.randomUUID().toString(),
-                title = title,
-                description = "",
-                responsible = responsible,
-                term = term,
-                createdDate = LocalDateTime.now(),
-                latitude = latitude,
-                longitude = longitude,
-                photoUrl = localPhotoPath,
-                status = DefectStatus.OPEN
-            )
-            repository.insert(defect)
-            defect
-        }catch (e: Exception){
-            null
-        }
+    ): Defect? = try {
+        val localPhotoPath = tempPhotoUri
+            ?.takeIf { it.isNotBlank() }
+            ?.let { photoStorage.savePhotoToLocal(it) }
+
+        val defect = Defect(
+            id = UUID.randomUUID().toString(),
+            title = title,
+            description = null,
+            responsible = responsible,
+            term = term,
+            createdDate = LocalDateTime.now(),
+            latitude = latitude,
+            longitude = longitude,
+            photoUrl = localPhotoPath,
+            status = DefectStatus.OPEN,
+            isSynced = false
+        )
+        repository.insert(defect)
+        defect
+    } catch (e: Exception) {
+        null
     }
 }

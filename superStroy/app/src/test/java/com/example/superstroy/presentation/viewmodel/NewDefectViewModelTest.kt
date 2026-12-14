@@ -4,8 +4,8 @@ import androidx.lifecycle.SavedStateHandle
 import com.example.superstroy.domain.model.Defect
 import com.example.superstroy.domain.model.DefectStatus
 import com.example.superstroy.domain.repository.FakeDefectRepository
-import com.example.superstroy.domain.repository.FakeLocationProvider
-import com.example.superstroy.domain.repository.FakePhotoStorage
+import com.example.superstroy.domain.repositoty.FakeLocationProvider
+import com.example.superstroy.domain.repositoty.FakePhotoStorage
 import com.example.superstroy.domain.usecase.CreateDefectUseCase
 import com.example.superstroy.domain.usecase.ParseVoiceCommandUseCase
 import com.example.superstroy.domain.usecase.ValidateDefectUseCase
@@ -24,6 +24,7 @@ import org.junit.Before
 import org.junit.Test
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 import kotlin.test.assertEquals
 import kotlin.test.fail
 
@@ -32,25 +33,24 @@ class NewDefectViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var viewModel: NewDefectViewModel
+    private val fakeLocation = FakeLocationProvider()
+    private val fakePhotoStorage = FakePhotoStorage()
+    private val fakeRepo = FakeDefectRepository()
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
 
-        val fakeRepo = FakeDefectRepository()
-        val fakeLocation = FakeLocationProvider()
-        val fakePhotoStorage = FakePhotoStorage()
-
-        val savedState = SavedStateHandle(mapOf("voiceText" to "Трещина, Иванов, 20.05.2026"))
+        val voiceJson = """{"rawText":"Трещина ответственный Иванов срок 20 мая"}"""
+        val savedState = SavedStateHandle(mapOf("voiceJson" to voiceJson))
 
         viewModel = NewDefectViewModel(
-            parseVoiceCommandUseCase = ParseVoiceCommandUseCase(),
             validateDefectUseCase = ValidateDefectUseCase(),
             createDefectUseCase = CreateDefectUseCase(
                 repository = fakeRepo,
-                locationProvider = fakeLocation,
                 photoStorage = fakePhotoStorage
             ),
+            locationProvider = fakeLocation,
             savedStateHandle = savedState
         )
     }
@@ -75,19 +75,25 @@ class NewDefectViewModelTest {
     fun `init разбирает голосовой текст на поля`() {
         assertEquals("Трещина", viewModel.title)
         assertEquals("Иванов", viewModel.responsible)
-        assertEquals("20.05.2026", viewModel.term)
+
+        val month = 5
+        val year = if (month < LocalDate.now().monthValue) LocalDate.now().year + 1 else LocalDate.now().year
+        val expected = LocalDate.of(year, month, 20)
+            .format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
+
+        assertEquals(expected, viewModel.term)
     }
 
     @Test
     fun `saveDefect with empty title sets error`() = runTest {
         viewModel.onTitleChange("")
-        viewModel.saveDefect(onSuccess = { fail("Должно быть ошибка") })
+        viewModel.saveDefect(onSuccess = { fail("Должна быть ошибка") })
 
         assertEquals("Название не может быть пустым", viewModel.errorMessage)
     }
 
     @Test
-    fun `успешный вызов saveDefect вызывает onSuccess`() = runTest {
+    fun `успешный вызов saveDefect вызывает onSuccess`() = runTest(testDispatcher) {
         var saved = false
         viewModel.saveDefect(onSuccess = { saved = true })
         advanceUntilIdle()
@@ -95,16 +101,20 @@ class NewDefectViewModelTest {
     }
 
     @Test
-    fun `saveDefectс валидными данными вызывающий onSuccess`() = runTest {
+    fun `saveDefectс валидными данными вызывающий onSuccess`() = runTest(testDispatcher) {
         val mockCreateUseCase = mockk<CreateDefectUseCase>()
-        coEvery { mockCreateUseCase(any(), any(), any(), any()) } returns createDefect()
+        coEvery {
+            mockCreateUseCase(any(), any(), any(), any(), any(), any())
+        } returns createDefect()
 
         // Пересоздаем ViewModel с моком
         val vm = NewDefectViewModel(
-            parseVoiceCommandUseCase = ParseVoiceCommandUseCase(),
             validateDefectUseCase = ValidateDefectUseCase(),
             createDefectUseCase = mockCreateUseCase,
-            savedStateHandle = SavedStateHandle(mapOf("voiceText" to "Трещина, Иванов, 20.05.2026"))
+            savedStateHandle = SavedStateHandle(
+                mapOf("voiceJson" to """{"rawText":"Трещина ответственный Иванов срок 20 мая"}""")
+            ),
+            locationProvider = fakeLocation
         )
 
         var successCalled = false

@@ -24,6 +24,7 @@ class VoiceInputViewModelTest {
     private lateinit var recorder: AudioRecorder
     private lateinit var remote: DefectRemoteDataSource
 
+
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)

@@ -4,10 +4,11 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.location.Location
 import android.location.LocationManager
-import android.os.Looper
 import android.util.Log
+import androidx.core.content.ContextCompat
 import androidx.core.location.LocationListenerCompat
 import androidx.core.location.LocationManagerCompat
+import androidx.core.location.LocationRequestCompat
 import com.example.superstroy.domain.repository.GeoLocation
 import com.example.superstroy.domain.repository.LocationProvider
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -15,116 +16,109 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import kotlin.coroutines.resume
-import androidx.core.content.ContextCompat
-import androidx.core.location.LocationRequestCompat
 
-/** Реализация LocationProvider через LocationManager (GPS).
- * @param context Context.
- *
- * @return LocationProvider .
- * */
-class LocationProviderImpl @Inject constructor (
+/** Реализация LocationProvider через LocationManager (GPS + Network). */
+class LocationProviderImpl @Inject constructor(
     @ApplicationContext private val context: Context
-): LocationProvider {
+) : LocationProvider {
 
-    /** Получает текущие координаты через LocationManager или null при ошибке. */
+    /** Получает текущие координаты: сначала из кэша, затем запрашивает новые. */
     @SuppressLint("MissingPermission")
     override suspend fun getCurrentLocation(): GeoLocation? {
-        val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
-
-        val isGpsEnabled = locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)
-        val isNetworkEnabled = locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
-
-        Log.d("Location", "GPS enabled: $isGpsEnabled, Network enabled: $isNetworkEnabled")
-
-        if (!isGpsEnabled && !isNetworkEnabled) {
-            Log.e("Location", "ВЫХОД: Геолокация полностью выключена в настройках телефона")
+        val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        if (!isAnyProviderEnabled(lm)) {
+            Log.e("Location", "Геолокация выключена в настройках телефона")
             return null
         }
+        return getCachedLocation(lm) ?: requestNewLocation(lm)
+    }
 
-        // 1. Проверяем кэш (среди всех провайдеров)
-        val cachedLocation = getBestLastKnownLocation(locationManager)
-        if (cachedLocation != null) {
-            Log.d("Location", "Взято из кэша (${cachedLocation.provider}): ${cachedLocation.latitude}, ${cachedLocation.longitude}")
-            return GeoLocation(cachedLocation.latitude, cachedLocation.longitude)
+    /** Проверяет, включён ли хотя бы один провайдер геолокации. */
+    private fun isAnyProviderEnabled(lm: LocationManager): Boolean =
+        lm.isProviderEnabled(LocationManager.GPS_PROVIDER) ||
+                lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
+
+    /** Возвращает самую свежую координату из системного кэша или null. */
+    @SuppressLint("MissingPermission")
+    private fun getCachedLocation(lm: LocationManager): GeoLocation? = try {
+        val locations = listOfNotNull(
+            lm.getLastKnownLocation(LocationManager.GPS_PROVIDER),
+            lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER),
+            lm.getLastKnownLocation(LocationManager.PASSIVE_PROVIDER)
+        )
+        val best = locations.maxByOrNull { it.time }
+        if (best != null) {
+            Log.d(
+                "Location",
+                "Из кэша (${best.provider}): ${best.latitude}, ${best.longitude}"
+            )
         }
+        best?.let { GeoLocation(it.latitude, it.longitude) }
+    } catch (e: SecurityException) {
+        null
+    }
 
-        Log.d("Location", "Кэш пуст, запускаем поиск (GPS + Network)...")
-
-        // 2. Слушаем GPS и Network одновременно (таймаут 20 секунд)
-        return withTimeoutOrNull(20000L) {
+    /** Запрашивает новые координаты у GPS и Network параллельно с таймаутом. */
+    @SuppressLint("MissingPermission")
+    private suspend fun requestNewLocation(lm: LocationManager): GeoLocation? =
+        withTimeoutOrNull(TIMEOUT_MS) {
             suspendCancellableCoroutine { cont ->
                 val listener = object : LocationListenerCompat {
                     override fun onLocationChanged(location: Location) {
-                        Log.d("Location", "Получены новые координаты (${location.provider}): ${location.latitude}, ${location.longitude}")
+                        Log.d(
+                            "Location",
+                            "Новые координаты (${location.provider}): " +
+                                    "${location.latitude}, ${location.longitude}"
+                        )
                         if (cont.isActive) {
                             cont.resume(GeoLocation(location.latitude, location.longitude))
                         }
                     }
-                    // Остальные методы (onStatusChanged и т.д.) уже реализованы по умолчанию в Compat-версии,
-                    // поэтому их переопределять не нужно.
                 }
-
+                val request = buildLocationRequest()
                 try {
-                    // Создаём объект запроса с нужными параметрами
-                    val locationRequest = LocationRequestCompat.Builder(0L) // интервал обновлений 0 мс (как можно чаще)
-                        .setMinUpdateIntervalMillis(0L)       // минимальный интервал между обновлениями
-                        .setMinUpdateDistanceMeters(0f)      // минимальное расстояние между обновлениями (0 = любое)
-                        .setQuality(LocationRequestCompat.QUALITY_HIGH_ACCURACY) // высокоточный режим
-                        .build()
-
-                    // Запрашиваем у GPS (если включен)
-                    if (isGpsEnabled) {
+                    enabledProviders(lm).forEach { provider ->
                         LocationManagerCompat.requestLocationUpdates(
-                            locationManager,
-                            LocationManager.GPS_PROVIDER,
-                            locationRequest,
-                            ContextCompat.getMainExecutor(context), // используем главный executor
-                            listener
-                        )
-                    }
-                    // Параллельно запрашиваем у Network (работает в помещении)
-                    if (isNetworkEnabled) {
-                        LocationManagerCompat.requestLocationUpdates(
-                            locationManager,
-                            LocationManager.NETWORK_PROVIDER,
-                            locationRequest,
+                            lm,
+                            provider,
+                            request,
                             ContextCompat.getMainExecutor(context),
                             listener
                         )
                     }
-
-                    // Отписываемся от обновлений, когда корутина завершится
                     cont.invokeOnCancellation {
-                        LocationManagerCompat.removeUpdates(locationManager, listener)
+                        LocationManagerCompat.removeUpdates(lm, listener)
                     }
                 } catch (e: SecurityException) {
-                    Log.e("Location", "ВЫХОД: Нет разрешения на геолокацию (SecurityException)")
+                    Log.e("Location", "Нет разрешения на геолокацию", e)
                     cont.resume(null)
                 } catch (e: Exception) {
-                    Log.e("Location", "ВЫХОД: Ошибка ${e.message}")
+                    Log.e("Location", "Ошибка запроса координат", e)
                     cont.resume(null)
                 }
             }
-        } ?: run {
-            Log.e("Location", "ВЫХОД: Таймаут 20 секунд истек, координаты не получены")
-            null
+        }
+
+    /** Создаёт запрос на высокоточное обновление координат. */
+    private fun buildLocationRequest(): LocationRequestCompat =
+        LocationRequestCompat.Builder(0L)
+            .setMinUpdateIntervalMillis(0L)
+            .setMinUpdateDistanceMeters(0f)
+            .setQuality(LocationRequestCompat.QUALITY_HIGH_ACCURACY)
+            .build()
+
+    /** Возвращает список включённых провайдеров геолокации. */
+    private fun enabledProviders(lm: LocationManager): List<String> = buildList {
+        if (lm.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+            add(LocationManager.GPS_PROVIDER)
+        }
+        if (lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+            add(LocationManager.NETWORK_PROVIDER)
         }
     }
 
-    /** Ищет самую свежую координату в системном кэше среди всех провайдеров. */
-    @SuppressLint("MissingPermission")
-    private fun getBestLastKnownLocation(locationManager: LocationManager): Location? {
-        return try {
-            val locations = listOfNotNull(
-                locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER),
-                locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER),
-                locationManager.getLastKnownLocation(LocationManager.PASSIVE_PROVIDER)
-            )
-            // Возвращаем самое свежее по времени
-            locations.maxByOrNull { it.time }
-        } catch (e: SecurityException) {
-            null
-        }
+    private companion object {
+        /** Таймаут ожидания новых координат, мс. */
+        const val TIMEOUT_MS = 20_000L
     }
 }

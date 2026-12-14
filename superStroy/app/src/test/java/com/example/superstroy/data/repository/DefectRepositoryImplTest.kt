@@ -1,5 +1,6 @@
 package com.example.superstroy.data.repository
 
+import androidx.lifecycle.SavedStateHandle
 import com.example.superstroy.data.di.NetworkError
 import com.example.superstroy.data.local.DefectDao
 import com.example.superstroy.data.local.DefectEntity
@@ -7,6 +8,7 @@ import com.example.superstroy.data.remote.DefectRemoteDataSource
 import com.example.superstroy.data.worker.SyncScheduler
 import com.example.superstroy.domain.model.Defect
 import com.example.superstroy.domain.model.DefectStatus
+import com.example.superstroy.domain.repositoty.FakePhotoStorage
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -36,10 +38,17 @@ class DefectRepositoryImplTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
+
         dao = mockk(relaxed = true)
         remote = mockk(relaxed = true)
         syncScheduler = mockk(relaxed = true)
-        repository = DefectRepositoryImpl(dao, remote, syncScheduler, CoroutineScope(testDispatcher))
+        repository = DefectRepositoryImpl(
+            dao = dao,
+            remote = remote,
+            syncScheduler = syncScheduler,
+            externalScope = CoroutineScope(testDispatcher),
+            photoStorage = FakePhotoStorage()
+        )
     }
 
     @After
@@ -63,7 +72,7 @@ class DefectRepositoryImplTest {
     )
 
     @Test
-    fun `insert сохраненного локально`() = runTest {
+    fun `insert save local`() = runTest {
         val defect = createDefect()
 
         repository.insert(defect)

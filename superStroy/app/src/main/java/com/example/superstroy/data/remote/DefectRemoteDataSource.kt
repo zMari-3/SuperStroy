@@ -16,7 +16,6 @@ import javax.inject.Inject
 class DefectRemoteDataSource @Inject constructor(
     private val api: DefectApi
 ) {
-    private val authHeader = "Bearer $API_KEY"
 
     /** Загружает список дефектов с сервера. Бросает NetworkError при ошибке. */
     suspend fun fetchDefects(): List<DefectDto> {
@@ -58,18 +57,15 @@ class DefectRemoteDataSource @Inject constructor(
     suspend fun recognizeSpeech(file: File): SpeechResponse {
         val requestBody = file.asRequestBody("audio/mp4".toMediaTypeOrNull())
         val part = MultipartBody.Part.createFormData("audio", file.name, requestBody)
-
-        return try {
-            val response = api.recognizeSpeech(part)
-            if (response.isSuccessful) {
-                response.body() ?: throw Exception("Пустой ответ от сервера")
-            } else {
-                val errorBody = response.errorBody()?.string() ?: "Пустой ответ"
-                throw Exception("Ошибка сервера ${response.code()}: $errorBody")
-            }
-        } catch (e: Exception) {
-            android.util.Log.e("SpeechRecognition", "Ошибка распознавания", e)
-            throw e
+        val response = api.recognizeSpeech(part)
+        if (response.isSuccessful) {
+            return response.body() ?: throw SpeechRecognitionException("Пустой ответ сервера")
         }
+        val errorBody = response.errorBody()?.string() ?: "Пустой ответ"
+        throw SpeechRecognitionException("Ошибка сервера ${response.code()}: $errorBody")
     }
+
 }
+
+/** Исключение при ошибке распознавания речи. */
+class SpeechRecognitionException(message: String) : Exception(message)
