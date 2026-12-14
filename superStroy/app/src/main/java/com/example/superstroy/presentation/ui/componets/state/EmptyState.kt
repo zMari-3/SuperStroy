@@ -51,7 +51,7 @@ fun EmptyState(
         )
         Spacer(modifier = Modifier.height(Dimens.SpaceXL))
         Spacer(modifier = Modifier.height(Dimens.SpaceXL))
-        PrimaryButton(text = "Создать дефект", onClick = onCreate, modifier = Modifier.fillMaxWidth(0.6f))
+        PrimaryButton(text = "Создать дефект", onClick = onCreate, modifier = Modifier.fillMaxWidth(0.7f))
 
     }
 }

@@ -52,8 +52,7 @@ class PhotoStorageImpl @Inject constructor(
 
             // Отправляем файл в Supabase Storage
             val response = api.uploadPhoto(
-                apiKey = API_KEY,
-                bearerToken = "Bearer $API_KEY",
+
                 fileName = fileName,
                 file = requestBody
             )

@@ -21,16 +21,13 @@ interface DefectApi {
     /** Получает список всех дефектов с сервера. */
     @GET("rest/v1/defects")
     suspend fun getDefects(
-        @Header("apikey") apiKey: String,
-        @Header("Authorization") bearerToken: String,
         @Query("select") select: String = "*"
     ): List<DefectDto>
 
     /** Создает новый дефект на сервере. */
     @POST("rest/v1/defects")
     suspend fun createDefect(
-        @Header("apikey") apiKey: String,
-        @Header("Authorization") bearerToken: String,
+
         @Header("Prefer") prefer: String = "return=representation",
         @Body defect: DefectDto
     ): List<DefectDto>
@@ -38,8 +35,7 @@ interface DefectApi {
     /** Загрузка файла в Supabase Storage */
     @POST("storage/v1/object/defect-photos/{fileName}")
     suspend fun uploadPhoto(
-        @Header("apikey") apiKey: String,
-        @Header("Authorization") bearerToken: String,
+
         @Path("fileName") fileName: String,
         @Body file: okhttp3.RequestBody
     ): Response<Unit>
@@ -47,8 +43,7 @@ interface DefectApi {
     /** Обновляет существующий дефект (id передается как "eq.UUID"). */
     @PATCH("rest/v1/defects")
     suspend fun updateDefect(
-        @Header("apikey") apiKey: String,
-        @Header("Authorization") bearerToken: String,
+
         @Query("id") id: String, // Передаем "eq.UUID"
         @Body defect: DefectDto
     ): List<DefectDto>
@@ -56,8 +51,7 @@ interface DefectApi {
     /** Удаляет дефект по id. */
     @DELETE("rest/v1/defects")
     suspend fun deleteDefect(
-        @Header("apikey") apiKey: String,
-        @Header("Authorization") bearerToken: String,
+
         @Query("id") id: String
     )
 
@@ -65,7 +59,6 @@ interface DefectApi {
     @Multipart
     @POST("functions/v1/recognize-speech")
     suspend fun recognizeSpeech(
-        @Header("Authorization") bearerToken: String,
         @Part audio: MultipartBody.Part
-    ): SpeechResponse
+    ): retrofit2.Response<SpeechResponse>
 }

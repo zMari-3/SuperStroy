@@ -19,6 +19,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
+import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.superstroy.presentation.ui.componets.badges.StatusBadge
 import com.example.superstroy.presentation.ui.componets.button.PrimaryButton
@@ -33,14 +46,66 @@ fun DefectDetailsScreen(
     onBackClick: () -> Unit,
     onEditClick: (String) -> Unit,
     onCloseClick: (String) -> Unit,
+    onDeleteSuccess: () -> Unit,
     viewModel: DefectDetailsViewModel = hiltViewModel()
 ) {
+    var showDeleteDialog by remember { mutableStateOf(false) }
+
+    if (showDeleteDialog) {
+        AlertDialog(
+            onDismissRequest = { showDeleteDialog = false },
+            title = { Text("Удалить дефект?") },
+            text = { Text("Вы уверены, что хотите безвозвратно удалить этот дефект? Это действие нельзя отменить.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showDeleteDialog = false
+                        viewModel.deleteDefect(onDeleteSuccess)
+                    }
+                ) {
+                    Text("Удалить", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteDialog = false }) {
+                    Text("Отмена")
+                }
+            }
+        )
+    }
+
     Scaffold(
         topBar = {
-            AppTopBar(
-                title = viewModel.defect?.title ?: "Детали",
-                onBackClick = onBackClick
-            )
+            Box(
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                AppTopBar(
+                    title = viewModel.defect?.title ?: "Детали",
+                    onBackClick = onBackClick,
+                    actions = {
+                        IconButton(onClick = { showDeleteDialog = true }) {
+                            Icon(
+                                imageVector = Icons.Default.Delete,
+                                contentDescription = "Удалить",
+                                tint = MaterialTheme.colorScheme.error // Красный цвет для удаления
+                            )
+                        }
+                    }
+                )
+//                IconButton(
+//                    onClick = { showDeleteDialog = true },
+//                    modifier = Modifier
+//                        .align(Alignment.CenterEnd)
+//                        .padding(end = 8.dp)
+//                        .background(color = Color.Gray)
+//                ) {
+//                    Icon(
+//                        imageVector = Icons.Default.Delete,
+//                        contentDescription = "Удалить",
+//
+//                    )
+//                }
+            }
         }
     ) { padding ->
         val defect = viewModel.defect
@@ -56,8 +121,23 @@ fun DefectDetailsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(200.dp)
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                )
+                        .background(MaterialTheme.colorScheme.surfaceVariant),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (!defect.photoUrl.isNullOrBlank()) {
+                        AsyncImage(
+                            model = defect.photoUrl,
+                            contentDescription = "Фото дефекта",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize()
+                        )
+
+                        // Кнопка удаления
+
+                    } else {
+                        Text("Нет фото", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
 
                 Column(modifier = Modifier.padding(Dimens.SpaceL)) {
                     Row(

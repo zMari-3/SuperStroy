@@ -33,13 +33,17 @@ class CreateDefectUseCase @Inject constructor(
         title: String,
         responsible: String,
         term: LocalDate,
-        tempPhotoUri: String?
+        tempPhotoUri: String?,
+        latitude: Double?,
+        longitude: Double?
     ): Defect?
     {
         return try {
-            val localPhotoPath = tempPhotoUri?.let {
-                photoStorage.savePhotoToLocal(it)
-            } ?: ""
+            val localPhotoPath = if (!tempPhotoUri.isNullOrBlank()) {
+                photoStorage.savePhotoToLocal(tempPhotoUri)
+            } else {
+                null
+            }
             val location = locationProvider.getCurrentLocation()
             val defect = Defect(
                 id = UUID.randomUUID().toString(),
@@ -48,8 +52,8 @@ class CreateDefectUseCase @Inject constructor(
                 responsible = responsible,
                 term = term,
                 createdDate = LocalDateTime.now(),
-                latitude = location?.latitude,
-                longitude = location?.longitude,
+                latitude = latitude,
+                longitude = longitude,
                 photoUrl = localPhotoPath,
                 status = DefectStatus.OPEN
             )

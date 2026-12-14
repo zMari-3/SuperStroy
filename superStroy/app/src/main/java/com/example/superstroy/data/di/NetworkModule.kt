@@ -1,8 +1,8 @@
 package com.example.superstroy.data.di
 
+import android.util.Log
 import com.example.superstroy.BuildConfig
 import com.example.superstroy.data.remote.dto.DefectApi
-import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -12,6 +12,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
@@ -36,9 +37,14 @@ object NetworkModule {
         return OkHttpClient.Builder()
             .addInterceptor { chain ->
                 val request = chain.request().newBuilder()
-                    .addHeader("apikey", API_KEY)
-                    .addHeader("Authorization", "Bearer $API_KEY") // Для Supabase REST API
+                    .header("apikey", API_KEY)
+                    .header("Authorization", "Bearer $API_KEY")
                     .build()
+
+                // выводим Content-Type
+                Log.d("HTTP", "URL: ${request.url}")
+                Log.d("HTTP", "Content-Type: ${request.body?.contentType()}")
+
                 chain.proceed(request)
             }
             .addInterceptor(logging)

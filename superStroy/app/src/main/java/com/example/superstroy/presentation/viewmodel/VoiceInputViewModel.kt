@@ -1,9 +1,11 @@
 package com.example.superstroy.presentation.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.superstroy.data.hardware.AudioRecorder
 import com.example.superstroy.data.remote.DefectRemoteDataSource
+import com.example.superstroy.data.remote.dto.SpeechResponse
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -36,42 +38,59 @@ class VoiceInputViewModel @Inject constructor(
         object Processing : VoiceState()
 
         /** Успешное распознавание, текст готов к передаче на форму. */
-        data class Success(val text: String) : VoiceState()
+        data class Success(val speechResult: SpeechResponse) : VoiceState()
 
         /** Ошибка записи или распознавания с текстом. */
         data class Error(val message: String) : VoiceState()
     }
     /** Начинает запись звука через микрофон. */
     fun startRecording() {
+        Log.d("VoiceInput", "=== startRecording() ВЫЗВАН ===")
         try {
             audioRecorder.startRecording()
             _uiState.value = VoiceState.Recording
+            Log.d("VoiceInput", "Состояние: Recording")
         } catch (e: Exception) {
-            _uiState.value = VoiceState.Error("Ошибка начала записи: ${e.message}")
+            Log.e("VoiceInput", "Ошибка старта: ${e.message}", e)
+            _uiState.value = VoiceState.Error("Не удалось начать запись: ${e.message}")
         }
     }
     /** Останавливает запись и отправляет аудио на Supabase для распознавания. */
     fun stopRecordingAndProcess() {
+        Log.d("VoiceInput", "=== stopRecordingAndProcess() ВЫЗВАН ===")
         val file = audioRecorder.stopRecording()
         if (file == null || file.length() == 0L) {
-            _uiState.value = VoiceState.Error("Запись не удалась или пуста")
+            Log.e("VoiceInput", "Файл пуст или не создан")
+            _uiState.value = VoiceState.Error("Запись не удалась")
             return
         }
-
+        Log.d("VoiceInput", "Файл готов: ${file.absolutePath}, ${file.length()} байт")
         _uiState.value = VoiceState.Processing
 
         viewModelScope.launch {
             try {
-                val recognizedText = remoteDataSource.recognizeSpeech(file)
-                if (recognizedText.isBlank()) {
-                    _uiState.value = VoiceState.Error("Речь не распознана. Попробуйте снова.")
+                Log.d("VoiceInput", "Отправка в Supabase...")
+
+                // ИЗМЕНЕНО: Получаем SpeechResponse
+                val response = remoteDataSource.recognizeSpeech(file)
+                Log.d("VoiceInput", "Ответ от сервера: $response")
+
+                // ИЗМЕНЕНО: Проверяем, что текст распознан
+                if (response.rawText.isBlank() && response.title.isBlank()) {
+                    _uiState.value = VoiceState.Error("Речь не распознана")
                 } else {
-                    _uiState.value = VoiceState.Success(recognizedText)
+                    _uiState.value = VoiceState.Success(response)
                 }
             } catch (e: Exception) {
-                _uiState.value = VoiceState.Error("Ошибка сети: ${e.message}")
+                Log.e("VoiceInput", "ПОЛНАЯ ОШИБКА", e)
+                val msg = when (e) {
+                    is retrofit2.HttpException -> "Сервер вернул ${e.code()}: ${e.response()?.errorBody()?.string()}"
+                    is java.io.IOException -> "Ошибка сети: ${e.javaClass.simpleName}"
+                    else -> "${e.javaClass.simpleName}: ${e.message ?: "нет описания"}"
+                }
+                _uiState.value = VoiceState.Error(msg)
             } finally {
-                file.delete() // Удаляем временный файл после отправки
+                file.delete()
             }
         }
     }

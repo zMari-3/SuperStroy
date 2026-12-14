@@ -22,11 +22,10 @@ sealed class Screen(val route: String) {
     }
 
     /** Экран формы создания дефекта. */
-    data object NewDefect : Screen("new_defect?voiceText={voiceText}&photoUri={photoUri}") {
-
-        /** Формирует маршрут с параметрами voiceText и photoUri. */
-        fun createRoute(voiceText: String = "", photoUri: String = "") =
-            "new_defect?voiceText=${Uri.encode(voiceText)}&photoUri=${Uri.encode(photoUri)}"
+    data object NewDefect : Screen("new_defect?voiceJson={voiceJson}&photoUri={photoUri}") {
+        /** Формирует маршрут с параметрами voiceJson (сериализованный SpeechResponse) и photoUri. */
+        fun createRoute(voiceJson: String = "", photoUri: String = "") =
+            "new_defect?voiceJson=${Uri.encode(voiceJson)}&photoUri=${Uri.encode(photoUri)}"
     }
 
     /** Экран деталей дефекта. */

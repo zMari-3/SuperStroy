@@ -41,6 +41,7 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.example.superstroy.data.remote.dto.SpeechResponse
 import com.example.superstroy.presentation.ui.componets.RequestPermissionWithRationale
 import com.example.superstroy.presentation.ui.componets.button.SecondaryButton
 import com.example.superstroy.presentation.ui.componets.navigation.AppTopBar
@@ -56,7 +57,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun VoiceInputScreen(
     onBackClick: () -> Unit,
-    onStopClick: (String) -> Unit,
+    onStopClick: (SpeechResponse) -> Unit,
     viewModel: VoiceInputViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -79,7 +80,7 @@ fun VoiceInputScreen(
     LaunchedEffect(uiState) {
         when (val state = uiState) {
             is VoiceInputViewModel.VoiceState.Success -> {
-                onStopClick(state.text) // Переходим на форму с текстом
+                onStopClick(state.speechResult) // Переходим на форму с текстом
                 viewModel.resetState()
             }
             is VoiceInputViewModel.VoiceState.Error -> {

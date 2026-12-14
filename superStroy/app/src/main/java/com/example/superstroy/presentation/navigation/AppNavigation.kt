@@ -17,6 +17,8 @@ import com.example.superstroy.presentation.screens.SettingsScreen
 import com.example.superstroy.presentation.screens.SplashScreen
 import com.example.superstroy.presentation.screens.SyncScreen
 import com.example.superstroy.presentation.screens.VoiceInputScreen
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 /** Граф навигации приложения. */
 @Composable
@@ -65,9 +67,10 @@ fun AppNavigation(
             val photoUri = backStackEntry.arguments?.getString("photoUri") ?: ""
             VoiceInputScreen(
                 onBackClick = { navController.popBackStack() },
-                onStopClick = { recognizedText ->
-                    // Передаем и текст, и фото дальше
-                    navController.navigate(Screen.NewDefect.createRoute(recognizedText, photoUri))
+                onStopClick = { speechResult ->
+                    //Сериализуем объект SpeechResponse в JSON
+                    val json = Json.encodeToString(speechResult)
+                    navController.navigate(Screen.NewDefect.createRoute(json, photoUri))
                 }
             )
         }
@@ -75,7 +78,7 @@ fun AppNavigation(
         composable(
             route = Screen.NewDefect.route,
             arguments = listOf(
-                navArgument("voiceText") { defaultValue = "" },
+                navArgument("voiceJson") { defaultValue = "" },
                 navArgument("photoUri") { defaultValue = "" }
             )
         ) { backStackEntry ->
@@ -93,7 +96,13 @@ fun AppNavigation(
             DefectDetailsScreen(
                 onBackClick = { navController.popBackStack() },
                 onEditClick = { id -> navController.navigate(Screen.EditDefect.createRoute(id)) },
-                onCloseClick = { id -> navController.navigate(Screen.CloseDefect.createRoute(id)) }
+                onCloseClick = { id -> navController.navigate(Screen.CloseDefect.createRoute(id)) },
+                onDeleteSuccess = {
+                    // Возвращаемся на главный экран (или просто назад)
+                    navController.navigate(Screen.Main.route) {
+                        popUpTo(Screen.Main.route) { inclusive = true }
+                    }
+                }
             )
         }
 

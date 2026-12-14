@@ -1,5 +1,6 @@
 package com.example.superstroy.presentation.ui.componets.navigation
 
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -18,10 +19,16 @@ import androidx.compose.ui.Modifier
 fun AppTopBar(
     title: String,
     onBackClick: (() -> Unit)? = null,
+    actions: @Composable RowScope.() -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     TopAppBar(
-        title = { Text(text = title, style = MaterialTheme.typography.titleLarge) },
+        title = {
+            Text(text = title,
+                style = MaterialTheme.typography.titleLarge
+            )
+        },
+
         modifier = modifier,
         navigationIcon = {
             if (onBackClick != null) {
@@ -33,10 +40,12 @@ fun AppTopBar(
                 }
             }
         },
+        actions = actions,
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.background,
             titleContentColor = MaterialTheme.colorScheme.onBackground,
             navigationIconContentColor = MaterialTheme.colorScheme.onBackground
         )
+
     )
 }

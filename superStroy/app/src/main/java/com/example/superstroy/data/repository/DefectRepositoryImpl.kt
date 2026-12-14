@@ -9,6 +9,7 @@ import com.example.superstroy.data.worker.SyncScheduler
 import com.example.superstroy.domain.model.Defect
 import com.example.superstroy.domain.model.DefectStatus
 import com.example.superstroy.domain.repository.DefectRepository
+import com.example.superstroy.domain.repository.PhotoStorage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -28,7 +29,8 @@ class DefectRepositoryImpl @Inject constructor(
     private val dao: DefectDao,
     private val remote: DefectRemoteDataSource,
     private val syncScheduler: SyncScheduler,
-    private val externalScope: CoroutineScope
+    private val externalScope: CoroutineScope,
+    private val photoStorage: PhotoStorage
 ): DefectRepository {
 
     /** Возвращает Flow дефектов из Room и параллельно синхронизирует с сервером. */
@@ -61,10 +63,20 @@ class DefectRepositoryImpl @Inject constructor(
         //Пытаемся отправить на сервер
         externalScope.launch(Dispatchers.IO) {
             try {
-                remote.insertDefect(entity.toDomain().toDto())
-                dao.updateDefect(entity.copy(isSynced = true))
+                // Если есть локальный путь к фото, загружаем в облако
+                val cloudPhotoUrl = if (!defect.photoUrl.isNullOrBlank()) {
+                    photoStorage.savePhotoToCloud(defect.photoUrl)
+                } else {
+                    null
+                }
+
+                // Отправляем на сервер с облачной ссылкой
+                val dto = defect.copy(photoUrl = cloudPhotoUrl).toDto()
+                remote.insertDefect(dto)
+
+                // Обновляем Room: ставим галочку "Синхронизировано" и меняем локальный путь на облачный URL
+                dao.updateDefect(entity.copy(isSynced = true, photoUrl = cloudPhotoUrl))
             } catch (e: Exception) {
-                // Если ошибка сети — WorkManager отправит позже
                 syncScheduler.scheduleSync()
             }
         }
