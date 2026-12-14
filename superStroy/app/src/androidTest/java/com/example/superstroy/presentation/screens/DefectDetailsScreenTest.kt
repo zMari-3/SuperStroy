@@ -11,6 +11,7 @@ import com.example.superstroy.domain.repository.FakeDefectRepository
 import com.example.superstroy.domain.usecase.GetDefectByIdUseCase
 import com.example.superstroy.presentation.ui.componets.cards.DefectCard
 import com.example.superstroy.presentation.viewmodel.DefectDetailsViewModel
+import io.mockk.mockk
 import org.junit.Rule
 import org.junit.Test
 import java.time.LocalDate
@@ -37,6 +38,7 @@ class DefectDetailsScreenTest {
 
         val vm = DefectDetailsViewModel(
             getDefectByIdUseCase = GetDefectByIdUseCase(repo),
+            deleteDefectUseCase = mockk(relaxed = true),
             savedStateHandle = SavedStateHandle(mapOf("defectId" to "1"))
         )
 
@@ -45,6 +47,7 @@ class DefectDetailsScreenTest {
                 onBackClick = {},
                 onEditClick = {},
                 onCloseClick = {},
+                onDeleteSuccess = {},
                 viewModel = vm
             )
         }

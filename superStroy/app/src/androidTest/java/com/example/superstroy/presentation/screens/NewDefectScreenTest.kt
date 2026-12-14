@@ -11,6 +11,7 @@ import com.example.superstroy.domain.usecase.CreateDefectUseCase
 import com.example.superstroy.domain.usecase.ParseVoiceCommandUseCase
 import com.example.superstroy.domain.usecase.ValidateDefectUseCase
 import com.example.superstroy.presentation.viewmodel.NewDefectViewModel
+import io.mockk.mockk
 import org.junit.Rule
 import org.junit.Test
 import kotlin.test.assertEquals
@@ -22,11 +23,10 @@ class NewDefectScreenTest {
 
     private fun createViewModel(): NewDefectViewModel {
         return NewDefectViewModel(
-            parseVoiceCommandUseCase = ParseVoiceCommandUseCase(),
+            locationProvider = mockk(relaxed = true),
             validateDefectUseCase = ValidateDefectUseCase(),
             createDefectUseCase = CreateDefectUseCase(
                 repository = FakeDefectRepository(),
-                locationProvider = FakeLocationProvider(),
                 photoStorage = FakePhotoStorage()
             ),
             savedStateHandle = SavedStateHandle(mapOf("voiceText" to ""))
