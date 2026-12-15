@@ -7,6 +7,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.example.superstroy.domain.repository.FakeDefectRepository
 import com.example.superstroy.domain.usecase.CloseDefectUseCase
 import com.example.superstroy.presentation.viewmodel.CloseDefectViewModel
+import io.mockk.mockk
 import org.junit.Rule
 import org.junit.Test
 
@@ -18,7 +19,8 @@ class CloseDefectScreenTest {
     @Test
     fun `closeButtonTriggersConfirmation`() {
         val viewModel = CloseDefectViewModel(
-            closeDefectUseCase = CloseDefectUseCase(FakeDefectRepository()),
+            closeDefectUseCase = mockk(relaxed = true),
+            getDefectByIdUseCase = mockk(relaxed = true), // <-- добавить
             savedStateHandle = SavedStateHandle(mapOf("defectId" to "1"))
         )
 
