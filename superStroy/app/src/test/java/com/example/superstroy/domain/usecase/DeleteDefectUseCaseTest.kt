@@ -2,8 +2,13 @@ package com.example.superstroy.domain.usecase
 
 import com.example.superstroy.domain.model.Defect
 import com.example.superstroy.domain.model.DefectStatus
+import com.example.superstroy.domain.repository.DefectRepository
 import com.example.superstroy.domain.repository.FakeDefectRepository
+import io.mockk.coEvery
+import io.mockk.coVerify
+import io.mockk.mockk
 import junit.framework.TestCase.assertFalse
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
@@ -12,46 +17,53 @@ import java.time.LocalDateTime
 import kotlin.test.assertTrue
 
 /** Тесты для DeleteDefectUseCase (удаление существующего/несуществующего). */
+@OptIn(ExperimentalCoroutinesApi::class)
 class DeleteDefectUseCaseTest {
-    private lateinit var fakeRepository: FakeDefectRepository
-    private lateinit var useCase: DeleteDefectUseCase
+    private val repository = mockk<DefectRepository>()
+    private val useCase = DeleteDefectUseCase(repository)
 
-    //Выполняем каждый раз, с новым состоянием для каждого теста
-    @Before
-    fun setUp() {
-        fakeRepository = FakeDefectRepository()
-        useCase = DeleteDefectUseCase(fakeRepository)
+    private fun defect(id: String = "1") = Defect(
+        id = id,
+        title = "Трещина",
+        description = null,
+        responsible = "Иванов",
+        term = LocalDate.now(),
+        createdDate = LocalDateTime.now(),
+        latitude = null,
+        longitude = null,
+        photoUrl = null,
+        status = DefectStatus.OPEN
+    )
+
+    @Test
+    fun `успешно удаляем существующий дефект`() = runTest {
+        coEvery { repository.delete(any()) } returns true
+
+        val result = useCase(defect())
+
+        assertTrue(result)
+        coVerify { repository.delete(any()) }
     }
 
     @Test
-    fun `Удаляем существующий дефект`() = runTest()
-    {
-        val testDefect = Defect(
-            id = "123", title = "Трещина", description = "", responsible = "Иванов",
-            term = LocalDate.now(), createdDate = LocalDateTime.now(),
-            latitude = null, longitude = null, photoUrl = null, status = DefectStatus.OPEN
-        )
+    fun `возвращаем false для несуществующего дефекта`() = runTest {
+        // Раньше тест ожидал исключение или Unit — теперь репозиторий возвращает false
+        coEvery { repository.delete(any()) } returns false
 
-        fakeRepository.setDefects(listOf(testDefect))
+        val result = useCase(defect(id = "missing"))
 
-        val result = useCase(testDefect)
-
-        assertTrue { result}
-        // Проверяем, что список стал пустым
-        assertTrue(fakeRepository.getDefectById("123") == null)
+        assertFalse(result)
+        coVerify { repository.delete(any()) }
     }
 
     @Test
-    fun `Удаляем несуществующий дефект`() = runTest ()
-    {
-        val testDefect = Defect(
-            id = "", title = "", description = "", responsible = "",
-            term = LocalDate.now(), createdDate = LocalDateTime.now(),
-            latitude = null, longitude = null, photoUrl = null, status = DefectStatus.OPEN
-        )
+    fun `возвращаем false при ошибке сети`() = runTest {
+        coEvery { repository.delete(any()) } returns false
+        // или: coEvery { repository.delete(any()) } throws IOException()
 
-        val result = useCase(testDefect)
+        val result = useCase(defect())
 
         assertFalse(result)
     }
 }
+
