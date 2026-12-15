@@ -38,6 +38,7 @@ import com.example.superstroy.presentation.ui.componets.button.PrimaryButton
 import com.example.superstroy.presentation.ui.componets.button.SecondaryButton
 import com.example.superstroy.presentation.ui.componets.navigation.AppTopBar
 import com.example.superstroy.presentation.ui.theme.Dimens
+import com.example.superstroy.presentation.ui.util.toImageModel
 import com.example.superstroy.presentation.viewmodel.DefectDetailsViewModel
 
 /** Экран деталей дефекта. */
@@ -92,19 +93,6 @@ fun DefectDetailsScreen(
                         }
                     }
                 )
-//                IconButton(
-//                    onClick = { showDeleteDialog = true },
-//                    modifier = Modifier
-//                        .align(Alignment.CenterEnd)
-//                        .padding(end = 8.dp)
-//                        .background(color = Color.Gray)
-//                ) {
-//                    Icon(
-//                        imageVector = Icons.Default.Delete,
-//                        contentDescription = "Удалить",
-//
-//                    )
-//                }
             }
         }
     ) { padding ->
@@ -124,16 +112,14 @@ fun DefectDetailsScreen(
                         .background(MaterialTheme.colorScheme.surfaceVariant),
                     contentAlignment = Alignment.Center
                 ) {
-                    if (!defect.photoUrl.isNullOrBlank()) {
+                    val model = defect.photoUrl.toImageModel()
+                    if (model != null) {
                         AsyncImage(
-                            model = defect.photoUrl,
+                            model = model,
                             contentDescription = "Фото дефекта",
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxSize()
                         )
-
-                        // Кнопка удаления
-
                     } else {
                         Text("Нет фото", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }

@@ -68,8 +68,8 @@ fun AppNavigation(
             VoiceInputScreen(
                 onBackClick = { navController.popBackStack() },
                 onStopClick = { speechResult ->
-                    //Сериализуем объект SpeechResponse в JSON
                     val json = Json.encodeToString(speechResult)
+                    android.util.Log.d("Nav", "speechJson=$json")
                     navController.navigate(Screen.NewDefect.createRoute(json, photoUri))
                 }
             )

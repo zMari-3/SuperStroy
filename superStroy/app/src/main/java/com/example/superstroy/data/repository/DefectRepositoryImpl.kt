@@ -71,11 +71,11 @@ class DefectRepositoryImpl @Inject constructor(
                 }
 
                 // Отправляем на сервер с облачной ссылкой
-                val dto = defect.copy(photoUrl = cloudPhotoUrl).toDto()
+                val dto = defect.copy(photoUrl = cloudPhotoUrl ?: defect.photoUrl).toDto()
                 remote.insertDefect(dto)
 
                 // Обновляем Room: ставим галочку "Синхронизировано" и меняем локальный путь на облачный URL
-                dao.updateDefect(entity.copy(isSynced = true, photoUrl = cloudPhotoUrl))
+                dao.updateDefect(entity.copy(isSynced = true, photoUrl = cloudPhotoUrl ?: entity.photoUrl))
             } catch (e: Exception) {
                 syncScheduler.scheduleSync()
             }
@@ -97,17 +97,19 @@ class DefectRepositoryImpl @Inject constructor(
     }
 
     /** Удаляет дефект локально и на сервере. */
-    override suspend fun delete(defect: Defect) {
-        dao.deleteDefectById(defect.id)
-        externalScope.launch(Dispatchers.IO) {
-            try {
-                remote.deleteDefect(defect.id)
-                dao.deleteDefectById(defect.id)
-            } catch (e: Exception) {
-                // В реальности здесь нужно помечать на удаление (soft delete)
-            }
+    override suspend fun delete(defect: Defect): Boolean {
+        return try {
+            // Сначала удаляем на сервере, чтобы sync не вернул дефект обратно
+            remote.deleteDefect(defect.id)
+            dao.deleteDefectById(defect.id)
+            true
+        } catch (e: Exception) {
+            android.util.Log.e("DefectRepository", "Remote delete failed", e)
+            // Если сети нет — можно удалить локально и запланировать синхронизацию,
+            // но тогда нужно помечать запись как удалённую, чтобы sync её не вернул.
+            // Для простоты: оставляем локально и возвращаем false.
+            false
         }
-
     }
 
     /** Сохраняет фото локально (заглушка, будет заменено на реальное сохранение). */

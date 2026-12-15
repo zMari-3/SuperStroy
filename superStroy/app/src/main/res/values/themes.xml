@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Ваш основной цвет фона splash. Подставьте цвет из Compose SplashScreen -->
+    <color name="splash_background">#F7F9FC</color>
+
     <style name="Theme.SuperStroy" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
+
+    <!-- Тема, которая применяется при старте MainActivity -->
+    <style name="Theme.SuperStroy.Starting" parent="Theme.SuperStroy">
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
 </resources>
+

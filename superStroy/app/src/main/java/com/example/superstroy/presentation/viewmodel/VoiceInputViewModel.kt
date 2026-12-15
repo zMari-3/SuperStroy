@@ -71,11 +71,11 @@ class VoiceInputViewModel @Inject constructor(
             try {
                 Log.d("VoiceInput", "Отправка в Supabase...")
 
-                // ИЗМЕНЕНО: Получаем SpeechResponse
+                // Получаем SpeechResponse
                 val response = remoteDataSource.recognizeSpeech(file)
                 Log.d("VoiceInput", "Ответ от сервера: $response")
 
-                // ИЗМЕНЕНО: Проверяем, что текст распознан
+                // Проверяем, что текст распознан
                 if (response.rawText.isBlank() && response.title.isBlank()) {
                     _uiState.value = VoiceState.Error("Речь не распознана")
                 } else {

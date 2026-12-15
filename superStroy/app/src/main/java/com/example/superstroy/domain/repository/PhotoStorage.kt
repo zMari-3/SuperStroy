@@ -9,5 +9,5 @@ interface PhotoStorage {
     suspend fun savePhotoToLocal(uri: String): String
 
     /** Загружает фото в облачное хранилище (Supabase Storage). */
-    suspend fun savePhotoToCloud(path: String): String
+    suspend fun savePhotoToCloud(path: String): String?
 }

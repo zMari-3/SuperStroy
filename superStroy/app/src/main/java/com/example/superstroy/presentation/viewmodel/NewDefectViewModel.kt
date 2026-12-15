@@ -48,12 +48,19 @@ class NewDefectViewModel @Inject constructor(
     init {
         val voiceJson = savedStateHandle.get<String>("voiceJson") ?: ""
         val photoUri = savedStateHandle.get<String>("photoUri") ?: ""
+        android.util.Log.d("NewDefectViewModel", "voiceJson=$voiceJson")
         if (photoUri.isNotBlank()) tempPhotoUri = photoUri
         if (voiceJson.isNotBlank()) {
             try {
                 val response = Json.decodeFromString<SpeechResponse>(voiceJson)
+                android.util.Log.d("NewDefectViewModel", "rawText=${response.rawText}")
                 if (response.rawText.isNotBlank()) parseVoiceText(response.rawText)
+                android.util.Log.d(
+                    "NewDefectViewModel",
+                    "title=$title, responsible=$responsible, term=$term"
+                )
             } catch (e: Exception) {
+                android.util.Log.e("NewDefectViewModel", "Ошибка разбора JSON", e)
                 errorMessage = "Не удалось разобрать данные"
             }
         }
@@ -87,7 +94,7 @@ class NewDefectViewModel @Inject constructor(
     /** Извлекает срок из текста и возвращает остаток строки. */
     private fun extractTerm(text: String): String {
         val regex = Regex(
-            """(?U)(?:срок\w*|до|на)?\s*(\d{1,2})\s+""" +
+            """(?:срок[а-яё]*|до|на)?\s*(\d{1,2})\s+""" +
                     """(января|февраля|марта|апреля|мая|июня|июля|""" +
                     """августа|сентября|октября|ноября|декабря)""",
             RegexOption.IGNORE_CASE
@@ -131,8 +138,8 @@ class NewDefectViewModel @Inject constructor(
     /** Извлекает ответственного из текста и возвращает остаток строки. */
     private fun extractResponsible(text: String): String {
         val regex = Regex(
-            """(?U)(?:ответственн\w*)[:\s—\-]+""" +
-                    """([А-ЯЁ][а-яё]+(?:\s+[А-ЯЁ][а-яё]+)?)\b""",
+            """(?:ответственн[а-яё]*)[:\s—\-]+""" +
+                    """([А-ЯЁ][а-яё]+(?:\s+[А-ЯЁ][а-яё]+)?)(?=\s|$|[.,;])""",
             RegexOption.IGNORE_CASE
         )
         val match = regex.find(text) ?: return text

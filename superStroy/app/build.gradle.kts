@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -22,7 +24,7 @@ android {
         minSdk = 24
         targetSdk = 37
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunner = "com.example.superstroy.runner.HiltTestRunner"
@@ -30,25 +32,32 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file(System.getenv("KEYSTORE_PATH") ?: "release-keystore.jks")
-            storePassword = System.getenv("KEYSTORE_PASSWORD")
-            keyAlias = System.getenv("KEY_ALIAS") ?: "superstroy"
-            keyPassword = System.getenv("KEY_PASSWORD")
+            val ksBase64 = System.getenv("KEYSTORE_BASE64")
+            if (!ksBase64.isNullOrBlank()) {
+                val ksFile = layout.buildDirectory.file("keystore.jks").get().asFile
+                ksFile.parentFile.mkdirs()
+                ksFile.writeBytes(Base64.getMimeDecoder().decode(ksBase64.trim()))
+                storeFile = ksFile
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
         }
     }
 
     buildTypes {
         release {
-            optimization {
-                enable = false
-            }
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Если секретов нет локально — не привязываем signingConfig,
+            // чтобы собрать unsigned APK и проверить R8
+            if (!System.getenv("KEYSTORE_BASE64").isNullOrBlank()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
         debug {
             enableUnitTestCoverage = true // Включает сбор покрытия для unit-тестов

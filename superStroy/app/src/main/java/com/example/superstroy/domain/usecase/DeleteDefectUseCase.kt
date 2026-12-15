@@ -14,12 +14,7 @@ class DeleteDefectUseCase @Inject constructor(
      * @return true при успехе.
      * */
     suspend operator fun invoke(defect: Defect): Boolean {
-        return try {
-            repository.delete(defect)
-            true
-        } catch (e: Exception) {
-            false
-        }
+        return repository.delete(defect)
     }
 }
 

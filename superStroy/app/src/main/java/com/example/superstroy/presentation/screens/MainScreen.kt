@@ -179,35 +179,27 @@ fun MainScreen(
                 }
             }
             else {
-                LazyColumn(
-                    verticalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
-                    contentPadding = PaddingValues(bottom = 100.dp)
-                ) {
-                    items(uiState.defects, key = { it.id }) { defect ->
-                        DefectCard(
-                            defect = defect,
-                            onClick = { onDefectClick(defect.id) }
-                        )
+                if (windowSizeClass == WindowWidthSizeClass.Expanded) {
+                    LazyVerticalGrid(
+                        columns = GridCells.Adaptive(minSize = 320.dp),
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
+                        horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
+                        contentPadding = PaddingValues(bottom = 100.dp)
+                    ) {
+                        items(uiState.defects, key = { it.id }) { defect ->
+                            DefectCard(defect = defect, onClick = { onDefectClick(defect.id) })
+                        }
                     }
-                }
-            }
-            if (windowSizeClass == WindowWidthSizeClass.Expanded) {
-                // Планшет: сетка из 2-3 колонок
-                LazyVerticalGrid(
-                    columns = GridCells.Adaptive(minSize = 320.dp),
-                    verticalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
-                    contentPadding = PaddingValues(bottom = 100.dp)
-                ) {
-                    items(uiState.defects, key = { it.id }) { defect ->
-                        DefectCard(defect = defect, onClick = { onDefectClick(defect.id) })
-                    }
-                }
-            } else {
-                // Телефон: один столбец
-                LazyColumn() {
-                    items(uiState.defects, key = { it.id }) { defect ->
-                        DefectCard(defect = defect, onClick = { onDefectClick(defect.id) })
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(Dimens.SpaceM),
+                        contentPadding = PaddingValues(bottom = 100.dp)
+                    ) {
+                        items(uiState.defects, key = { it.id }) { defect ->
+                            DefectCard(defect = defect, onClick = { onDefectClick(defect.id) })
+                        }
                     }
                 }
             }

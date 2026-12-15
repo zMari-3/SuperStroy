@@ -42,7 +42,7 @@ class PhotoStorageImpl @Inject constructor(
     }
 
     /** Загружает фото в облако ( Supabase Storage). */
-    override suspend fun savePhotoToCloud(path: String): String = withContext(Dispatchers.IO) {
+    override suspend fun savePhotoToCloud(path: String): String? = withContext(Dispatchers.IO) {
         try {
             val file = File(path)
             if (!file.exists()) return@withContext ""
@@ -62,10 +62,10 @@ class PhotoStorageImpl @Inject constructor(
                 val projectUrl = "https://aqmvyfkpbvyrukuxniup.supabase.co"
                 "$projectUrl/storage/v1/object/public/defect-photos/$fileName"
             } else {
-                "Ошибка загрузки"
+                null
             }
         } catch (e: Exception) {
-            "Ошибка сети или файла"
+            null
         }
     }
 }

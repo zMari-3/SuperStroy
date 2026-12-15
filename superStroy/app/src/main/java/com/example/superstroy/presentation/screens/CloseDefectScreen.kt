@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.Icon
@@ -18,13 +19,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import coil.compose.AsyncImage
 import com.example.superstroy.presentation.ui.componets.button.PrimaryButton
 import com.example.superstroy.presentation.ui.componets.navigation.AppTopBar
 import com.example.superstroy.presentation.ui.theme.Dimens
 import com.example.superstroy.presentation.ui.theme.SuccessLight
+import com.example.superstroy.presentation.ui.util.toImageModel
 import com.example.superstroy.presentation.viewmodel.CloseDefectViewModel
 
 /** Экран подтверждения закрытия дефекта.
@@ -47,17 +52,31 @@ fun CloseDefectScreen(
                 .padding(Dimens.SpaceL),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Заглушка под фото
+            // Фото дефекта
+            val photoModel = viewModel.defect?.photoUrl.toImageModel()
+
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(200.dp)
-                    .background(
-                        MaterialTheme.colorScheme.surfaceVariant,
-                        shape = androidx.compose
-                            .foundation.shape
-                            .RoundedCornerShape(12.dp))
-            )
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                contentAlignment = Alignment.Center
+            ) {
+                if (photoModel != null) {
+                    AsyncImage(
+                        model = photoModel,
+                        contentDescription = "Фото дефекта",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    Text(
+                        text = "Фото отсутствует",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
 
             Spacer(modifier = Modifier.weight(1f))
 

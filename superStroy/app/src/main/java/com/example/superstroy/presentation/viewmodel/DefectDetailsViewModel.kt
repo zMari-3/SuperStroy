@@ -29,16 +29,18 @@ class DefectDetailsViewModel @Inject constructor(
             defect = getDefectByIdUseCase(defectId)
         }
     }
+    var errorMessage by mutableStateOf<String?>(null)
+        private set
 
     /** Удаляет дефект и вызывает onSuccess при успехе. */
     fun deleteDefect(onSuccess: () -> Unit) {
         val currentDefect = defect ?: return
         viewModelScope.launch {
-            try {
-                deleteDefectUseCase(currentDefect)
+            val success = deleteDefectUseCase(currentDefect)
+            if (success) {
                 onSuccess()
-            } catch (e: Exception) {
-                // удаление не удалось — оставляем дефект в списке
+            } else {
+                errorMessage = "Не удалось удалить дефект. Проверьте сеть."
             }
         }
     }

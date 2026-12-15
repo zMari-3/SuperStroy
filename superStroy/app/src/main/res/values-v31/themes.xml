@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SuperStroy.Starting" parent="Theme.SuperStroy">
+        <!-- Фон системного splash на Android 12+ -->
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+
+        <!-- Иконка на splash: ваш логотип вместо стандартной -->
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+
+        <!-- Цвет подложки под иконкой -->
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/splash_background</item>
+    </style>
+</resources>

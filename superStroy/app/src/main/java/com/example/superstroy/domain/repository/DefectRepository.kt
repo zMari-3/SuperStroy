@@ -42,7 +42,7 @@ interface DefectRepository {
      * Удаляет дефект локально и с сервера.
      * @param defect Объект дефекта для сохранения.
      */
-    suspend fun delete(defect: Defect)
+    suspend fun delete(defect: Defect): Boolean
     /** Сохраняет фото и возвращает путь к нему.
      * @param defectId ID дефекта, для которого добавляем фото.
      * @param sourceUri Uri фотографии.

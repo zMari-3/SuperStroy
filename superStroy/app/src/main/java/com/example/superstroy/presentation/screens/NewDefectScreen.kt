@@ -159,6 +159,16 @@ fun NewDefectScreen(
 
             Spacer(modifier = Modifier.height(Dimens.SpaceXL))
 
+            if (viewModel.errorMessage != null) {
+                Spacer(modifier = Modifier.height(Dimens.SpaceS))
+                Text(
+                    text = viewModel.errorMessage!!,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+
+
             PrimaryButton(
                 text = "Сохранить",
                 onClick = {

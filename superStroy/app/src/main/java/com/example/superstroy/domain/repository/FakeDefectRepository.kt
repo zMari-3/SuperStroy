@@ -62,16 +62,10 @@ class FakeDefectRepository : DefectRepository {
         }
     }
 
-    override suspend fun delete(defect: Defect) {
-        simulateNetwork()
-        if (defectsFlow.value.none { it.id == defect.id }) {
-            throw NoSuchElementException("Дефект не найден")
-        }
-        defectsFlow.update { currentList ->
-            currentList.filterNot { it.id == defect.id }
-        }
+    override suspend fun delete(defect: Defect): Boolean {
+        defectsFlow.value = defectsFlow.value.filterNot { it.id == defect.id }
+        return true
     }
-
     override suspend fun addCoverImage(defectId: String, sourceUri: String): String {
         simulateNetwork()
         return "fake_local_path_$defectId.jpg"
