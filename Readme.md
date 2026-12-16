@@ -63,10 +63,37 @@ Android-приложение на Kotlin для быстрой записи ст
 
 Пакеты организованы по слоям архитектуры, а не по типу экрана — это подчеркивает границы между Domain, Data и Presentation и упрощает навигацию по проекту при его росте
 
+## Ссылки на документацию
 
+[![Android CI](https://github.com/zMari-3/SuperStroy/actions/workflows/android-ci.yml/badge.svg?branch=master)](https://github.com/zMari-3/SuperStroy/actions/workflows/android-ci.yml)
+[![Instrumented UI Tests](https://github.com/zMari-3/SuperStroy/actions/workflows/instrumented-tests.yml/badge.svg?branch=master)](https://github.com/zMari-3/SuperStroy/actions/workflows/instrumented-tests.yml)
+[![Coverage](https://github.com/zMari-3/SuperStroy/actions/workflows/coverage.yml/badge.svg?branch=master)](https://github.com/zMari-3/SuperStroy/actions/workflows/coverage.yml)
+[![Release](https://img.shields.io/github/v/release/zMari-3/SuperStroy)](https://github.com/zMari-3/SuperStroy/releases)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+## Скачать
+
+- [Последний APK (GitHub Releases)](https://github.com/zMari-3/SuperStroy/releases/latest)
+- [CHANGELOG](CHANGELOG.md)
+
+QR-код на последний релиз:
+
+![QR на последний релиз](https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fgithub.com%2FzMari-3%2FSuperStroy%2Freleases%2Flatest)
+
+## Скриншоты
+
+| Splash | Главный экран | Создание фото | Голосовой ввод |
+|---|---|---|---|
+| ![Splash](docs/screenshots/splash.png) | ![Главный экран](docs/screenshots/main.png) | ![Создание фото](docs/screenshots/create.png) | ![Голосовой ввод](docs/screenshots/voice.png) |
+
+| Новый дефект | Детали дефекта | Закрытие дефекта | Настройки |
+|---|---|---|---|
+| ![Новый дефект](docs/screenshots/new.png) | ![Детали дефекта](docs/screenshots/details.png) | ![Закрытие дефекта](docs/screenshots/close.png) | ![Настройки](docs/screenshots/settings.png) |
+
+## Ссылки
 
 Ссылка на Figma: https://www.figma.com/design/MLXaX4J5Nux4S2Wz14dt7z/Untitled?node-id=13-2&p=f&t=S9liRHWBoclcyh2Y-0
 
-Ссылка на прототип приложения: https://www.figma.com/design/MLXaX4J5Nux4S2Wz14dt7z/Untitled?node-id=19-2
+Ссылка на прототип приложения:https://www.figma.com/design/MLXaX4J5Nux4S2Wz14dt7z/Untitled?node-id=19-2
 
 URL работающего сервера: https://aqmvyfkpbvyrukuxniup.supabase.co
