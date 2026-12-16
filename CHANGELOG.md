@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.3] - 2026-12-16
+
+### Fixed
+- Голосовой ввод офлайн: вместо Toast показывается модальное окно `ErrorState` с текстом «Не удалось получить данные. Проверьте соединение и попробуйте ещё раз.».
+- В модальном окне добавлена кнопка «Заполнить вручную» — переход на пустую форму `NewDefect` с сохранённым фото.
+- `ErrorState` поддерживает вторую кнопку (`secondaryButtonText` / `onSecondaryClick`), отображается по центру под «Повторить».
+- Офлайн-создание дефекта без голоса: `insert` сохраняет в Room, отправка на сервер — в фоне, при ошибке WorkManager ставит в очередь.
+- `NewDefectViewModel.saveDefect` ловит исключения и показывает сообщение вместо падения.
+- `SuperStroyApplication` реализует `Configuration.Provider` с `HiltWorkerFactory`; стандартный `WorkManagerInitializer` отключён.
+
+### Changed
+- `versionCode = 4`, `versionName = "1.0.3"`
+
 ## [1.0.2] - 2026-12-16
 
 ### Fixed

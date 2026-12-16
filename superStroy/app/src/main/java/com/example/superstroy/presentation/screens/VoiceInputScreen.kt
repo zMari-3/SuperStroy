@@ -64,7 +64,6 @@ fun VoiceInputScreen(
     onSkipClick: () -> Unit,
     viewModel: VoiceInputViewModel = hiltViewModel()
 ) {
-    val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsState()
     var seconds by remember { mutableIntStateOf(0) }
     var hasPermission by remember { mutableStateOf(false) }
