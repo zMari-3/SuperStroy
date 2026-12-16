@@ -1,3 +1,9 @@
+[![Android CI](https://github.com/zMari-3/SuperStroy/actions/workflows/android-ci.yml/badge.svg?branch=master)](https://github.com/zMari-3/SuperStroy/actions/workflows/android-ci.yml)
+[![Instrumented UI Tests](https://github.com/zMari-3/SuperStroy/actions/workflows/instrumented-tests.yml/badge.svg?branch=master)](https://github.com/zMari-3/SuperStroy/actions/workflows/instrumented-tests.yml)
+[![Coverage](https://github.com/zMari-3/SuperStroy/actions/workflows/coverage.yml/badge.svg?branch=master)](https://github.com/zMari-3/SuperStroy/actions/workflows/coverage.yml)
+[![Release](https://img.shields.io/github/v/release/zMari-3/SuperStroy)](https://github.com/zMari-3/SuperStroy/releases)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 # SuperStroy
 
 Android-приложение на Kotlin для быстрой записи строительных дефектов и задач прямо на объекте. Пользователь фотографирует дефект, диктует название, ответственного бригадира и срок — приложение распознаёт речь, извлекает данные, автоматически добавляет дату, срок, ответственного, геопозицию и фотографию. Проект демонстрирует SOLID, Clean Architecture, Dependency Injection через Hilt, Flow, локальный кеш с офлайн-очередью и трехуровневое тестирование в реальном Android-приложении на Jetpack Compose.
@@ -62,14 +68,6 @@ Android-приложение на Kotlin для быстрой записи ст
 ## Структура пакетов
 
 Пакеты организованы по слоям архитектуры, а не по типу экрана — это подчеркивает границы между Domain, Data и Presentation и упрощает навигацию по проекту при его росте
-
-## Ссылки на документацию
-
-[![Android CI](https://github.com/zMari-3/SuperStroy/actions/workflows/android-ci.yml/badge.svg?branch=master)](https://github.com/zMari-3/SuperStroy/actions/workflows/android-ci.yml)
-[![Instrumented UI Tests](https://github.com/zMari-3/SuperStroy/actions/workflows/instrumented-tests.yml/badge.svg?branch=master)](https://github.com/zMari-3/SuperStroy/actions/workflows/instrumented-tests.yml)
-[![Coverage](https://github.com/zMari-3/SuperStroy/actions/workflows/coverage.yml/badge.svg?branch=master)](https://github.com/zMari-3/SuperStroy/actions/workflows/coverage.yml)
-[![Release](https://img.shields.io/github/v/release/zMari-3/SuperStroy)](https://github.com/zMari-3/SuperStroy/releases)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ## Скачать
 
