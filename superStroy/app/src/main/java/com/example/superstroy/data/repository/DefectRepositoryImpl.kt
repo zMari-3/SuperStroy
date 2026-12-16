@@ -77,7 +77,12 @@ class DefectRepositoryImpl @Inject constructor(
                 // Обновляем Room: ставим галочку "Синхронизировано" и меняем локальный путь на облачный URL
                 dao.updateDefect(entity.copy(isSynced = true, photoUrl = cloudPhotoUrl ?: entity.photoUrl))
             } catch (e: Exception) {
-                syncScheduler.scheduleSync()
+                android.util.Log.e("DefectRepository", "Remote insert failed, schedule sync", e)
+                try {
+                    syncScheduler.scheduleSync()
+                } catch (e2: Exception) {
+                    android.util.Log.e("DefectRepository", "scheduleSync failed", e2)
+                }
             }
         }
     }

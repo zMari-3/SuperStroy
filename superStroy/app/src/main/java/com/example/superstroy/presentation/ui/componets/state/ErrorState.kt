@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,6 +30,8 @@ import com.example.superstroy.presentation.ui.theme.Dimens
 fun ErrorState(
     errorMessage: String,
     onRetry: () -> Unit,
+    secondaryButtonText: String? = null,
+    onSecondaryClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ){
     Column(
@@ -51,6 +54,14 @@ fun ErrorState(
         )
         Spacer(modifier = Modifier.height(Dimens.SpaceXL))
         PrimaryButton(text = "Повторить", onClick = onRetry, modifier = Modifier.fillMaxWidth(0.6f))
-
+        if (secondaryButtonText != null && onSecondaryClick != null) {
+            Spacer(modifier = Modifier.height(Dimens.SpaceS))
+            TextButton(
+                onClick = onSecondaryClick,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(text = secondaryButtonText)
+            }
+        }
     }
 }

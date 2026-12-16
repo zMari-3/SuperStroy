@@ -25,6 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -45,6 +46,8 @@ import com.example.superstroy.data.remote.dto.SpeechResponse
 import com.example.superstroy.presentation.ui.componets.RequestPermissionWithRationale
 import com.example.superstroy.presentation.ui.componets.button.SecondaryButton
 import com.example.superstroy.presentation.ui.componets.navigation.AppTopBar
+import com.example.superstroy.presentation.ui.componets.state.AppModal
+import com.example.superstroy.presentation.ui.componets.state.ErrorState
 import com.example.superstroy.presentation.ui.theme.Dimens
 import com.example.superstroy.presentation.viewmodel.VoiceInputViewModel
 import kotlinx.coroutines.delay
@@ -58,6 +61,7 @@ import kotlinx.coroutines.delay
 fun VoiceInputScreen(
     onBackClick: () -> Unit,
     onStopClick: (SpeechResponse) -> Unit,
+    onSkipClick: () -> Unit,
     viewModel: VoiceInputViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -76,18 +80,32 @@ fun VoiceInputScreen(
         }
     }
 
+
     // Обработка результата
     LaunchedEffect(uiState) {
-        when (val state = uiState) {
-            is VoiceInputViewModel.VoiceState.Success -> {
-                onStopClick(state.speechResult) // Переходим на форму с текстом
-                viewModel.resetState()
-            }
-            is VoiceInputViewModel.VoiceState.Error -> {
-                Toast.makeText(context, state.message, Toast.LENGTH_LONG).show()
-                viewModel.resetState()
-            }
-            else -> {}
+        val state = uiState
+        if (state is VoiceInputViewModel.VoiceState.Success) {
+            onStopClick(state.speechResult)
+            viewModel.resetState()
+        }
+    }
+
+    // Модальное окно ошибки
+    val errorState = uiState as? VoiceInputViewModel.VoiceState.Error
+    if (errorState != null) {
+        AppModal {
+            ErrorState(
+                errorMessage = errorState.message,
+                onRetry = {
+                    viewModel.resetState()
+                    viewModel.startRecording()
+                },
+                secondaryButtonText = "Заполнить вручную",
+                onSecondaryClick = {
+                    viewModel.resetState()
+                    onSkipClick()
+                }
+            )
         }
     }
 
@@ -193,6 +211,10 @@ fun VoiceInputScreen(
             }
 
             Spacer(modifier = Modifier.height(Dimens.SpaceM))
+
+//            TextButton(onClick = onSkipClick) {
+//                Text("Заполнить вручную")
+//            }
 
             // Таймер
             if (uiState is VoiceInputViewModel.VoiceState.Recording) {

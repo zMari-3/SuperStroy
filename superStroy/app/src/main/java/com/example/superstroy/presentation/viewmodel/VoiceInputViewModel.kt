@@ -84,9 +84,13 @@ class VoiceInputViewModel @Inject constructor(
             } catch (e: Exception) {
                 Log.e("VoiceInput", "ПОЛНАЯ ОШИБКА", e)
                 val msg = when (e) {
-                    is retrofit2.HttpException -> "Сервер вернул ${e.code()}: ${e.response()?.errorBody()?.string()}"
-                    is java.io.IOException -> "Ошибка сети: ${e.javaClass.simpleName}"
-                    else -> "${e.javaClass.simpleName}: ${e.message ?: "нет описания"}"
+                    is retrofit2.HttpException ->
+                        "Не удалось получить данные.\nПроверьте соединение и\nпопробуйте ещё раз."
+                    is java.io.IOException ->
+                        "Не удалось получить данные.\nПроверьте соединение и\nпопробуйте ещё раз."
+                    else ->
+                        "Не удалось получить данные.\nПроверьте соединение и\nпопробуйте ещё раз."
+
                 }
                 _uiState.value = VoiceState.Error(msg)
             } finally {

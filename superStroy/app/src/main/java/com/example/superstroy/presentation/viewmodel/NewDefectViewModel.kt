@@ -192,15 +192,19 @@ class NewDefectViewModel @Inject constructor(
         }
         viewModelScope.launch {
             isSaving = true
-            val parsedDate = parseDate(term)
-            val result = createDefectUseCase(
-                title = title,
-                responsible = responsible,
-                term = parsedDate,
-                tempPhotoUri = tempPhotoUri,
-                latitude = latitude,
-                longitude = longitude
-            )
+            val result =  try {
+                createDefectUseCase(
+                    title = title,
+                    responsible = responsible,
+                    term = parseDate(term),
+                    tempPhotoUri = tempPhotoUri,
+                    latitude = latitude,
+                    longitude = longitude
+                )
+            } catch (e: Exception) {
+                android.util.Log.e("NewDefect", "save failed", e)
+                null
+            }
             isSaving = false
             if (result != null) onSuccess() else errorMessage = "Не удалось сохранить дефект"
         }

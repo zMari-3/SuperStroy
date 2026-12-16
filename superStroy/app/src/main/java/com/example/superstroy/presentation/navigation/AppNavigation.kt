@@ -71,6 +71,10 @@ fun AppNavigation(
                     val json = Json.encodeToString(speechResult)
                     android.util.Log.d("Nav", "speechJson=$json")
                     navController.navigate(Screen.NewDefect.createRoute(json, photoUri))
+                },
+                onSkipClick = {
+                    // пустой voiceJson — форма откроется пустой, фото сохранится
+                    navController.navigate(Screen.NewDefect.createRoute("", photoUri))
                 }
             )
         }
