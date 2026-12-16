@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.2] - 2026-12-16
+
+### Fixed
+- `Release APK` теперь прикладывает к GitHub Release `README.md` и `CHANGELOG.md` (исправлен регистр `Readme.md` → `README.md`).
+- `Coverage`: откат `org.gradle.toolchains.foojay-resolver-convention` до `0.10.0` и чистка `pluginManagement`, чтобы CI стабильно резолвил плагин.
+- `ui-tests`: `CloseDefectScreenTest` обновлён под новый конструктор `CloseDefectViewModel` (`getDefectByIdUseCase`, `savedStateHandle`).
+- `README.md`: добавлены все 8 скриншотов экранов, бейджи CI/UI/Coverage/Release, QR-код на последний релиз.
+
+### Changed
+- `versionCode = 3`, `versionName = "1.0.2"`.
+
 ## [1.0.1] - 2026-12-15
 
 ### Fixed
@@ -10,3 +21,14 @@
 - RLS-политика `Allow delete defects`, bucket `defect-photos` Public.
 - Стилизованный splash и своя иконка приложения.
 - CI: Kover HTML/XML coverage, release APK по тегу.
+
+## [1.0.0] - 2026-12-14
+
+### Added
+- Создание, редактирование, закрытие и удаление дефектов.
+- Фото: камера и галерея, локальное сохранение, загрузка в Supabase Storage.
+- Голосовой ввод: запись → Edge Function `recognize-speech` (Speechmatics) → локальный парсинг.
+- Геолокация через `LocationManagerCompat`.
+- Офлайн-хранение Room, синхронизация WorkManager.
+- Material 3 UI, экраны Splash, Main, CreatePhoto, VoiceInput, NewDefect, DefectDetails, EditDefect, CloseDefect, Sync, Settings.
+- CI: Android CI, Instrumented UI Tests, Backend Tests, Coverage, Release APK по тегу.
